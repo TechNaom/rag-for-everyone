@@ -93,44 +93,52 @@ evals, and architecture decisions.
 
 ## Status
 
-This course is in design foundation state.
+28 chapters built and live, ending in a full production-RAG capstone
+(Chapter 28), plus four working reference-implementation projects learners
+can clone and study.
 
 - RAG for Everyone Live UI: <https://technaom.github.io/rag-for-everyone/>
-- Existing engine: `../01-policy-rag-poc`
-- Existing content channel: `../02-linkedin-content`
+- Reference engine: [`01-policy-rag-poc`](01-policy-rag-poc/)
 - Course architecture: `docs/course-architecture.md`
 - Roadmap: `docs/curriculum/CURRICULUM_MAP.md`
+- Capstone tracks: `docs/production-and-capstone-projects.md`
 
 ## Repo structure
 
 ```text
-03-rag-for-everyone/
+rag-for-everyone/
 ├── README.md
-├── index.html                         -> future course landing page
-├── assets/                            -> shared CSS/JS, quiz engine, progress, playgrounds
+├── index.html                          -> course landing page
+├── assets/                             -> shared CSS/JS, quiz engine, progress, playgrounds
 ├── docs/
 │   ├── course-architecture.md          -> engineering and content architecture
+│   ├── production-and-capstone-projects.md -> capstone tracks, mapped to the reference projects below
 │   └── curriculum/
 │       ├── CURRICULUM_MAP.md           -> plain-text roadmap
-│       └── index.html                  -> future styled roadmap page
+│       └── index.html                  -> styled roadmap page
 ├── chapters/
-│   └── chapter-01-why-rag-exists/
-│       ├── lesson.html                 -> mini-textbook
-│       ├── quiz.html                   -> instant-check quiz
-│       ├── interview-questions.md
-│       ├── interview-questions.html
-│       ├── diagrams/                   -> text, Mermaid, and image-style diagrams
-│       ├── exercises/
-│       ├── practice/
-│       └── project/
-└── assessments/
-    └── written-exams/
+│   ├── chapter-01-why-rag-exists/
+│   │   ├── lesson.html                 -> mini-textbook
+│   │   ├── quiz.html                   -> instant-check quiz
+│   │   ├── interview-questions.md
+│   │   ├── interview-questions.html
+│   │   ├── diagrams/                   -> text, Mermaid, and image-style diagrams
+│   │   ├── exercises/
+│   │   ├── practice/
+│   │   └── project/
+│   └── ... through chapter-28-end-to-end-production-rag-capstone/
+├── assessments/
+│   └── written-exams/
+├── 01-policy-rag-poc/                  -> reference engine every chapter points back to
+├── 04-multi-tenant-docs-copilot/       -> reference implementation: structural tenant isolation
+├── 05-audit-grade-compliance-rag/      -> reference implementation: citation-support auditing
+└── 06-realtime-oncall-copilot/         -> reference implementation: live-updating retrieval
 ```
 
 ## Relationship to the RAG project
 
-The course should not become detached from the working project. Every major
-concept should point back to a real implementation detail:
+The course does not stay detached from a working project. Every major
+concept points back to a real implementation detail:
 
 - Ingestion -> `01-policy-rag-poc/src/ingest.py`
 - Embeddings -> `01-policy-rag-poc/src/embeddings.py`
@@ -141,11 +149,15 @@ concept should point back to a real implementation detail:
 That connection is the differentiator: learners see both the explanation and
 the code behind it.
 
-## Build order
+## Reference implementations
 
-1. Build Chapter 1 completely.
-2. Add the course landing page and roadmap page.
-3. Add shared assets copied/adapted from `python-for-everyone`.
-4. Add interactive RAG-specific components: document-to-chunk visualizer,
-   retrieval playground, prompt tester, and eval dashboard.
-5. Publish the static course with GitHub Pages.
+The capstone (Chapter 28) and `docs/production-and-capstone-projects.md`
+bridge learners into four real, runnable projects instead of asking them to
+build everything from a blank file:
+
+| | |
+|---|---|
+| **[01-policy-rag-poc](01-policy-rag-poc/)** | End-to-end RAG over a synthetic banking HR & compliance policy corpus — chunking, local TF-IDF/SVD embeddings, ChromaDB retrieval, generation via Ollama or Groq, and a golden-set retrieval evaluation. |
+| **[04-multi-tenant-docs-copilot](04-multi-tenant-docs-copilot/)** | RAG-as-a-service with *structural* tenant isolation — a separate Chroma collection and independently-fitted embedder per tenant, with a pytest suite proving cross-tenant leakage is impossible. |
+| **[05-audit-grade-compliance-rag](05-audit-grade-compliance-rag/)** | A 4-level citation-support auditor (L1-L4) that verifies a cited chunk is the current, non-superseded policy version, with a trace store and an audit-report generator. |
+| **[06-realtime-oncall-copilot](06-realtime-oncall-copilot/)** | Retrieval over runbooks and incident notes that change mid-incident — incremental upsert re-indexing under a hard per-stage latency budget. |
