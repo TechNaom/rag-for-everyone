@@ -12,7 +12,7 @@ This is the full spec sheet referenced by [Chapter 28's project brief](../chapte
 ### 1. Multi-Tenant Documentation Copilot
 **Domain:** SaaS / Platform &nbsp;·&nbsp; **User:** multiple customer teams sharing one hosted RAG service, each with their own private knowledge base
 
-📦 **Reference implementation:** [`04-multi-tenant-docs-copilot`](../../04-multi-tenant-docs-copilot/) — clone it, `pip install -r requirements.txt`, `python src/vectorstore.py`, `pytest tests/ -v`. Real, passing test output (including the cross-tenant isolation proof) is in its README.
+📦 **Reference implementation:** [`04-multi-tenant-docs-copilot`](../04-multi-tenant-docs-copilot/) — clone it, `pip install -r requirements.txt`, `python src/vectorstore.py`, `pytest tests/ -v`. Real, passing test output (including the cross-tenant isolation proof) is in its README.
 
 **Problem:** Build a RAG-as-a-service platform where many tenants each upload their own docs, and the system must never let one tenant's retrieval touch another tenant's index — while still sharing infrastructure to keep cost per tenant low.
 
@@ -33,7 +33,7 @@ This is the full spec sheet referenced by [Chapter 28's project brief](../chapte
 ### 2. Audit-Grade Compliance RAG
 **Domain:** Regulated Industry &nbsp;·&nbsp; **User:** a compliance or legal reviewer who must be able to justify every answer to an external auditor
 
-📦 **Reference implementation:** [`05-audit-grade-compliance-rag`](../../05-audit-grade-compliance-rag/) — its README includes a real audit report where the system catches and flags an answer that cites a superseded policy version.
+📦 **Reference implementation:** [`05-audit-grade-compliance-rag`](../05-audit-grade-compliance-rag/) — its README includes a real audit report where the system catches and flags an answer that cites a superseded policy version.
 
 **Problem:** Go beyond "cites its source" (what the Northkeep POC already does) to full audit-grade traceability: every answer must carry a signed explanation of exactly which evidence supported which claim, at the sentence level, plus proof the source was the current authoritative version at answer time.
 
@@ -53,7 +53,7 @@ This is the full spec sheet referenced by [Chapter 28's project brief](../chapte
 ### 3. Real-Time On-Call Ops Copilot
 **Domain:** Latency-Critical &nbsp;·&nbsp; **User:** an on-call engineer during an active incident, where every extra second matters
 
-📦 **Reference implementation:** [`06-realtime-oncall-copilot`](../../06-realtime-oncall-copilot/) — `python src/live_updater.py` runs a real before/after demo proving a live-edited incident note becomes retrievable with no full index rebuild.
+📦 **Reference implementation:** [`06-realtime-oncall-copilot`](../06-realtime-oncall-copilot/) — `python src/live_updater.py` runs a real before/after demo proving a live-edited incident note becomes retrievable with no full index rebuild.
 
 **Problem:** Retrieve over runbooks and past incident notes that change frequently (documents get edited mid-incident), under a hard latency budget, with cost-aware routing so cheap questions don't pay for expensive reranking.
 
@@ -89,7 +89,7 @@ Each track shares the same **roadmap coverage checklist** — the point is that 
 **User:** employee, HR, compliance &nbsp;·&nbsp; **Revisit artifact:** policy answer with audit trail
 **Track focus:** Emphasize citation-to-clause traceability and a superseded-policy test case.
 
-🌉 **This track doesn't need a new build — [`01-policy-rag-poc`](../../01-policy-rag-poc/) already covers most of it.** Roadmap coverage, mapped to its real files:
+🌉 **This track doesn't need a new build — [`01-policy-rag-poc`](../01-policy-rag-poc/) already covers most of it.** Roadmap coverage, mapped to its real files:
 
 | Checklist item | Where it's covered | Status |
 |---|---|---|
@@ -103,13 +103,13 @@ Each track shares the same **roadmap coverage checklist** — the point is that 
 | Ch.26 observability/cost | — | ❌ gap |
 | Ch.27 deployment pattern | `README.md`'s "What would change for production" section discusses it, not implemented | ❌ gap |
 
-**If you're doing this as your capstone:** clone `01-policy-rag-poc`, get it running, then close the gaps above yourself — add a hybrid search + rerank pass (Ch.17-18), a prompt test suite (Ch.21), an access-control layer (Ch.25, you can lift the pattern from [`04-multi-tenant-docs-copilot`](../../04-multi-tenant-docs-copilot/)'s isolation approach), and a cost/latency dashboard (Ch.26, the pattern in [`06-realtime-oncall-copilot/src/latency_budget.py`](../../06-realtime-oncall-copilot/src/latency_budget.py) is a good reference). That's a genuine, well-scoped capstone project on its own.
+**If you're doing this as your capstone:** clone `01-policy-rag-poc`, get it running, then close the gaps above yourself — add a hybrid search + rerank pass (Ch.17-18), a prompt test suite (Ch.21), an access-control layer (Ch.25, you can lift the pattern from [`04-multi-tenant-docs-copilot`](../04-multi-tenant-docs-copilot/)'s isolation approach), and a cost/latency dashboard (Ch.26, the pattern in [`06-realtime-oncall-copilot/src/latency_budget.py`](../06-realtime-oncall-copilot/src/latency_budget.py) is a good reference). That's a genuine, well-scoped capstone project on its own.
 
 ### 2. Incident Runbook Copilot
 **User:** on-call engineer &nbsp;·&nbsp; **Revisit artifact:** incident checklist and post-incident notes
 **Track focus:** Emphasize freshness — runbooks and incident notes must reflect live edits, not a static index.
 
-🌉 **This track doesn't need a new build either — [`06-realtime-oncall-copilot`](../../06-realtime-oncall-copilot/) already covers most of it**, and is a stronger match than the policy example above since it was built specifically for this exact user and problem. Roadmap coverage, mapped to its real files:
+🌉 **This track doesn't need a new build either — [`06-realtime-oncall-copilot`](../06-realtime-oncall-copilot/) already covers most of it**, and is a stronger match than the policy example above since it was built specifically for this exact user and problem. Roadmap coverage, mapped to its real files:
 
 | Checklist item | Where it's covered | Status |
 |---|---|---|
@@ -123,7 +123,7 @@ Each track shares the same **roadmap coverage checklist** — the point is that 
 | Ch.26 observability/cost | `src/latency_budget.py` — real p50/p95 per-stage timing against a documented budget | ✅ covered |
 | Ch.27 deployment pattern | README's "What would change for production" section discusses blue/green, not implemented | ❌ gap |
 
-**If you're doing this as your capstone:** clone `06-realtime-oncall-copilot`, then close the remaining gaps yourself — a prompt test suite (Ch.21), a retrieval-quality golden set (Ch.22-23, the pattern in [`01-policy-rag-poc/src/eval.py`](../../01-policy-rag-poc/src/eval.py) is a good reference), and role-based access control on which runbooks/incidents a given engineer can see (Ch.25).
+**If you're doing this as your capstone:** clone `06-realtime-oncall-copilot`, then close the remaining gaps yourself — a prompt test suite (Ch.21), a retrieval-quality golden set (Ch.22-23, the pattern in [`01-policy-rag-poc/src/eval.py`](../01-policy-rag-poc/src/eval.py) is a good reference), and role-based access control on which runbooks/incidents a given engineer can see (Ch.25).
 
 ### 3. Legal Contract Explorer
 **User:** legal ops, procurement &nbsp;·&nbsp; **Revisit artifact:** clause comparison and review queue
