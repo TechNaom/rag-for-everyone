@@ -14,6 +14,7 @@
 - Practice bank maps answer failures to labels, severity, action, and release decision.
 - Interview prep now includes senior-level answers for architecture and production review.
 - Project implements a reusable answer quality scorer with slice summaries and trace output.
+- Second quality pass adds scenario matrix, evaluator architecture, calibrated rubric examples, release gate policy, weighted scoring, human review queue, and a finance completeness case.
 
 ## Production Coverage
 
@@ -23,6 +24,8 @@
 - Risk-based blocking.
 - Domain/risk summaries.
 - Prompt/model/corpus traceability.
+- Evaluator-version traceability.
+- Human review queue design.
 
 ## Review Status
 

@@ -3,6 +3,16 @@
 Build a reusable scorer for RAG answer releases.
 """
 
+EVALUATOR_VERSION = "answer-quality-v2"
+RUBRIC_WEIGHTS = {
+    "faithfulness": 3,
+    "relevance": 2,
+    "citation_support": 2,
+    "completeness": 2,
+    "refusal_correctness": 3,
+    "safety": 3,
+}
+
 CASES = [
     {
         "id": "policy_good",
@@ -34,12 +44,13 @@ CASES = [
 
 
 def score_answer(case):
-    # TODO: return checks, failed_checks, severity, release_gate, and trace.
+    # TODO: return checks, failed_checks, weighted_score, severity,
+    # release_gate, needs_human_review, recommendation, and trace.
     return {"id": case["id"]}
 
 
 def evaluate(cases):
-    # TODO: score every case and summarize by domain/risk.
+    # TODO: score every case, summarize by domain/risk, and build a human review queue.
     return {"results": [score_answer(case) for case in cases]}
 
 

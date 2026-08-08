@@ -14,7 +14,8 @@ Build a scorer that can be reused in prompt, model, retriever, and corpus releas
    - safety
 3. Severity-based release gates.
 4. Slice summaries by domain and risk.
-5. Score traces with prompt, model, and corpus versions.
+5. Human review queue for block/review cases.
+6. Score traces with prompt, model, corpus, and evaluator versions.
 
 ## Production Scenarios
 
@@ -22,6 +23,7 @@ Build a scorer that can be reused in prompt, model, retriever, and corpus releas
 - High-risk policy answer with unsupported claim.
 - Support answer that falsely refuses despite enough evidence.
 - Legal answer that should refuse but answers anyway.
+- Finance answer that is supported but incomplete.
 
 ## Acceptance Criteria
 
@@ -30,3 +32,5 @@ Build a scorer that can be reused in prompt, model, retriever, and corpus releas
 - False refusals are visible and reviewable.
 - Citation support is checked beyond citation presence.
 - Output includes a trace that helps debug which release changed behavior.
+- Weighted scores are available, but severity still controls high-risk blocking.
+- Human review queue explains why each case needs review.

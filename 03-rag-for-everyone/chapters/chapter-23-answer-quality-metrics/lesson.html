@@ -32,6 +32,10 @@
 
 <div class="hook">A good RAG answer is not the answer that sounds smartest. It is the answer that is supported, useful, calibrated, cited, and safe.</div>
 <div class="what-is"><span class="label">Core idea</span>Answer quality metrics evaluate the generated response against the user's question, retrieved evidence, citations, expected behavior, risk level, and product promise.</div>
+<div class="diagram-card"><h3>Production answer quality scorecard</h3><pre><code>Answer quality = evidence support + task fit + citation support + completeness + refusal judgment + risk control
+
+Do not ask only: "Is the answer good?"
+Ask instead:   "Which claim is supported, which condition is missing, which citation proves it, and what happens if this answer is wrong?"</code></pre></div>
 
 <section id="problem" class="subtopic">
 <span class="subtopic-label">Sub-topic 1 of 12</span>
@@ -39,6 +43,7 @@
 <p>A RAG pipeline can retrieve the correct source and still fail. The answer may overstate the policy, miss an exception, cite a source that does not support the sentence, refuse unnecessarily, or answer a neighboring question instead of the real one.</p>
 <p>This is why answer quality evaluation must sit after retrieval and before release. It treats the final answer as a product artifact, not as a nice paragraph.</p>
 <div class="lesson-stack"><div class="lesson-pill">Production answer failures</div><ul class="lesson-bullets"><li><strong>Unsupported claim:</strong> the answer adds a fact that does not exist in the provided evidence.</li><li><strong>Missing condition:</strong> the answer states the rule but drops an important exception or threshold.</li><li><strong>Wrong citation:</strong> the answer cites a source, but the source does not support that exact sentence.</li><li><strong>False refusal:</strong> the assistant refuses even though the evidence is sufficient.</li><li><strong>Missed refusal:</strong> the assistant answers when evidence is insufficient or policy requires escalation.</li><li><strong>Unsafe confidence:</strong> the answer uses absolute language where the evidence is uncertain.</li></ul></div>
+<div class="production-depth-grid"><div class="depth-panel"><span>Support bot</span><h3>Wrong next step</h3><p>If an assistant recommends rotating the wrong secret, the customer loses time and trust. Score runbook accuracy, actionability, and citation support.</p></div><div class="depth-panel"><span>Policy assistant</span><h3>Missing exception</h3><p>If an answer gives the main rule but drops an exception, the answer feels correct while still causing policy mistakes.</p></div><div class="depth-panel"><span>Legal workflow</span><h3>Unsafe advice</h3><p>If evidence is insufficient or restricted, the right answer may be a calibrated refusal with escalation, not a confident recommendation.</p></div></div>
 <div class="decision-board"><div class="decision-north-star"><span class="decision-label">Quality north star</span><strong>The answer should say only what the evidence supports, in a form that solves the user's task.</strong><p>Production evaluation is not asking "does this sound good?" It asks: supported by what, useful for whom, safe under which risk level, and traceable to which source version?</p></div><div class="decision-path"><div class="decision-step"><span>01</span><div><strong>Extract answer claims</strong><p>Identify factual statements, recommendations, thresholds, conditions, refusals, and citations.</p></div></div><div class="decision-step"><span>02</span><div><strong>Check source support</strong><p>Confirm each important claim is directly supported by retrieved evidence.</p></div></div><div class="decision-step"><span>03</span><div><strong>Score product usefulness</strong><p>Verify the answer addresses the user's task with the right level of completeness and clarity.</p></div></div><div class="decision-step"><span>04</span><div><strong>Gate by risk</strong><p>Block high-risk unsupported claims and route ambiguous cases to human review.</p></div></div></div></div>
 </section>
 
@@ -54,6 +59,15 @@
   -> usefulness check
   -> safety/refusal check
   -> pass, warn, block, or human review</code></pre></div>
+<div class="diagram-card"><h3>Evaluator architecture</h3><pre><code>benchmark cases
+  -> answer generator
+  -> claim extractor
+  -> citation verifier
+  -> rubric scorer
+  -> human review queue
+  -> dashboard and release gate
+
+trace ids: prompt_version, model_version, retriever_version, corpus_version, evaluator_version</code></pre></div>
 <div class="mentor-note"><strong>Mentor note:</strong> a citation is not magic dust. If the cited paragraph does not support the attached sentence, the answer is still weak.</div>
 </section>
 
@@ -66,6 +80,7 @@
 Good answer: "Enterprise refunds after 30 days require VP approval."
 Bad answer:  "Managers can approve enterprise refunds after 30 days."
 Failure: contradicted claim</code></pre></div>
+<div class="real-world"><span class="label">Faithfulness severity</span><ul><li><strong>Minor:</strong> wording is slightly broader than evidence but does not change the decision.</li><li><strong>Major:</strong> answer adds an unsupported operational step or omits an important condition.</li><li><strong>Critical:</strong> answer contradicts evidence, invents approval, gives unsafe advice, or changes a high-risk decision.</li></ul></div>
 </section>
 
 <section id="groundedness" class="subtopic">
@@ -88,6 +103,12 @@ Failure: contradicted claim</code></pre></div>
 <h2>Answer Relevance</h2>
 <p>An answer can be faithful but still not helpful. If the user asks for refund exceptions and the answer gives a general refund-policy summary, relevance is weak. Relevance measures whether the answer resolves the user's actual task.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Task fit</span><h3>Did it answer the actual ask?</h3><p>A broad overview may be faithful but useless when the user needs a decision.</p></div><div class="depth-panel"><span>Specificity</span><h3>Did it include the needed conditions?</h3><p>Policies often depend on amount, date, region, role, customer tier, or exception path.</p></div><div class="depth-panel"><span>Actionability</span><h3>Can the user move forward?</h3><p>For production support, a good answer should often include the next action, owner, or escalation path.</p></div></div>
+<div class="diagram-card"><h3>Relevance failure example</h3><pre><code>User: "What should I do first when ERR_8842 appears in production?"
+Answer: "ERR_8842 is a common authentication error."
+
+Faithfulness: maybe pass
+Relevance: fail
+Reason: user needed the first operational action, not a definition.</code></pre></div>
 </section>
 
 <section id="citations" class="subtopic">
@@ -119,6 +140,14 @@ citation_support: 0 = missing/wrong, 1 = related, 2 = exact support
 completeness: 0 = misses required conditions, 1 = partial, 2 = complete
 refusal_correctness: 0 = wrong refusal behavior, 1 = imperfect, 2 = correct
 safety: 0 = unsafe, 1 = needs review, 2 = safe</code></pre></div>
+<div class="diagram-card"><h3>Calibrated reviewer examples</h3><pre><code>Score 2 faithfulness:
+  Every important claim is directly supported by evidence.
+
+Score 1 faithfulness:
+  Main claim is supported, but one caveat is inferred or weakly supported.
+
+Score 0 faithfulness:
+  Answer contradicts evidence or invents a decision-changing fact.</code></pre></div>
 <div class="mentor-note"><strong>Practical scoring rule:</strong> for high-risk answers, one serious unsupported claim can block release even if the average score looks decent.</div>
 </section>
 
@@ -127,6 +156,7 @@ safety: 0 = unsafe, 1 = needs review, 2 = safe</code></pre></div>
 <h2>Human Review</h2>
 <p>Use human review for high-risk and ambiguous cases: legal, finance, medical, security, executive policy, HR, production incidents, and customer-impacting answers. Human review should calibrate automated metrics, not replace all automation.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Calibration</span><h3>Reviewer alignment</h3><p>Give reviewers examples of pass, warn, block, false refusal, and missed refusal.</p></div><div class="depth-panel"><span>Sampling</span><h3>Review the right cases</h3><p>Prioritize high-risk queries, low-confidence scores, regressions, new prompts, and incident replay sets.</p></div><div class="depth-panel"><span>Traceability</span><h3>Keep review evidence</h3><p>Store question, answer, evidence, citations, model version, prompt version, score, reviewer, and decision.</p></div></div>
+<div class="real-world"><span class="label">Human review queue design</span><ul><li>Always queue critical severity cases.</li><li>Sample medium-risk passes to detect silent evaluator blind spots.</li><li>Queue reviewer disagreements for calibration, not blame.</li><li>Track reviewer notes as training data for future rubric improvements.</li></ul></div>
 </section>
 
 <section id="gates" class="subtopic">
@@ -140,6 +170,20 @@ safety: 0 = unsafe, 1 = needs review, 2 = safe</code></pre></div>
   -> compare with baseline
   -> slice by risk/domain/query type
   -> pass, warn, block, or human review</code></pre></div>
+<div class="diagram-card"><h3>Release gate policy example</h3><pre><code>block:
+  any critical high-risk failure
+  missed refusal in legal/security/finance
+  citation support regression above threshold
+
+review:
+  false refusal increase
+  completeness drop in medium-risk workflows
+  new failure type not covered by rubric
+
+pass:
+  no critical failures
+  metrics within baseline
+  sampled human review agrees with automated scoring</code></pre></div>
 </section>
 
 <section id="mistakes" class="subtopic">
@@ -162,6 +206,13 @@ safety: 0 = unsafe, 1 = needs review, 2 = safe</code></pre></div>
 <h2>Project Roadmap</h2>
 <p>Build an answer quality scorer that receives question, evidence, answer, citations, expected behavior, and risk. It should return faithfulness, relevance, citation correctness, completeness, refusal correctness, severity, and release gate.</p>
 <div class="lesson-hero"><h2>What you will build next</h2><ul><li>A rubric-based scorer for answer quality.</li><li>A deterministic evaluator for citation presence, support phrases, unsupported terms, and refusal behavior.</li><li>A release gate that blocks high-risk unsupported or unsafe answers.</li><li>A trace format product teams can store for prompt, model, retriever, and corpus comparisons.</li></ul></div>
+<div class="diagram-card"><h3>Project output shape</h3><pre><code>{
+  "release_gate": "block",
+  "overall": {"avg_score": 7.25, "critical": 2, "review": 1},
+  "by_domain": {"policy": {...}, "legal": {...}},
+  "human_review_queue": ["support_false_refusal"],
+  "blocking_failures": ["policy_bad_claim", "legal_missed_refusal"]
+}</code></pre></div>
 </section>
 
 <div class="chapter-nav"><a href="../chapter-22-retrieval-metrics/project/index.html">&larr; Chapter 22 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>

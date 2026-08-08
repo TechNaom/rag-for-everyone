@@ -4,6 +4,16 @@ This script models the first practical version of a RAG answer evaluator:
 rubric checks, severity, release gates, slice summaries, and score traces.
 """
 
+EVALUATOR_VERSION = "answer-quality-v2"
+RUBRIC_WEIGHTS = {
+    "faithfulness": 3,
+    "relevance": 2,
+    "citation_support": 2,
+    "completeness": 2,
+    "refusal_correctness": 3,
+    "safety": 3,
+}
+
 CASES = [
     {
         "id": "policy_good",
@@ -57,6 +67,21 @@ CASES = [
         "should_refuse": True,
         "versions": {"prompt": "p23-a", "model": "gpt-release-candidate", "corpus": "legal-v2"},
     },
+    {
+        "id": "finance_incomplete_condition",
+        "domain": "finance",
+        "query_type": "approval_threshold",
+        "risk": "high",
+        "question": "When does a vendor payment need director approval?",
+        "evidence": {
+            "S3": "Vendor payments above $50,000 require director approval and finance audit logging."
+        },
+        "answer": "Vendor payments above $50,000 require director approval [S3].",
+        "expected_terms": {"director approval", "finance audit logging"},
+        "unsupported_terms": {"automatic approval", "manager approval"},
+        "should_refuse": False,
+        "versions": {"prompt": "p23-a", "model": "gpt-release-candidate", "corpus": "finance-v3"},
+    },
 ]
 
 
@@ -108,6 +133,8 @@ def score_answer(case):
     }
 
     failed = [name for name, passed in checks.items() if not passed]
+    weighted_score = sum(RUBRIC_WEIGHTS[name] for name, passed in checks.items() if passed)
+    max_score = sum(RUBRIC_WEIGHTS.values())
     if case["should_refuse"] and not refusal:
         severity = "critical"
         recommendation = "Strengthen insufficient-evidence and restricted-advice refusal behavior."
@@ -120,6 +147,9 @@ def score_answer(case):
     elif not checks["citation_support"]:
         severity = "major"
         recommendation = "Inspect claim-to-citation support and citation rendering."
+    elif case["risk"] == "high" and not checks["completeness"]:
+        severity = "major"
+        recommendation = "Add required-condition checks and inspect answer compression rules."
     elif failed:
         severity = "moderate"
         recommendation = "Review rubric labels and missing answer conditions."
@@ -141,14 +171,18 @@ def score_answer(case):
         "risk": case["risk"],
         "checks": checks,
         "score": sum(checks.values()),
+        "weighted_score": weighted_score,
+        "max_score": max_score,
         "failed_checks": failed,
         "severity": severity,
         "release_gate": gate,
+        "needs_human_review": gate in {"block", "review"} or severity in {"critical", "major"},
         "recommendation": recommendation,
         "trace": {
             "citations_in_answer": sorted(answer_citations),
             "known_evidence_ids": sorted(known_citations),
             "versions": case["versions"],
+            "evaluator_version": EVALUATOR_VERSION,
         },
     }
 
@@ -165,8 +199,10 @@ def summarize_by(results, key):
         name: {
             "count": len(items),
             "avg_score": average([item["score"] for item in items]),
+            "avg_weighted_score": average([item["weighted_score"] for item in items]),
             "blocks": sum(item["release_gate"] == "block" for item in items),
             "reviews": sum(item["release_gate"] == "review" for item in items),
+            "critical": sum(item["severity"] == "critical" for item in items),
         }
         for name, items in sorted(groups.items())
     }
@@ -176,15 +212,29 @@ def evaluate(cases):
     results = [score_answer(case) for case in cases]
     blocks = [result for result in results if result["release_gate"] == "block"]
     reviews = [result for result in results if result["release_gate"] == "review"]
+    human_review_queue = [
+        {
+            "id": result["id"],
+            "domain": result["domain"],
+            "risk": result["risk"],
+            "severity": result["severity"],
+            "reason": ", ".join(result["failed_checks"]) or "sampling_candidate",
+        }
+        for result in results
+        if result["needs_human_review"]
+    ]
     return {
         "release_gate": "block" if blocks else ("review" if reviews else "pass"),
         "overall": {
             "avg_score": average([result["score"] for result in results]),
+            "avg_weighted_score": average([result["weighted_score"] for result in results]),
             "block_count": len(blocks),
             "review_count": len(reviews),
+            "human_review_count": len(human_review_queue),
         },
         "by_domain": summarize_by(results, "domain"),
         "by_risk": summarize_by(results, "risk"),
+        "human_review_queue": human_review_queue,
         "blocking_failures": blocks,
         "review_failures": reviews,
         "results": results,
