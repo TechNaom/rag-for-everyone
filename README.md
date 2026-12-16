@@ -161,3 +161,7 @@ build everything from a blank file:
 | **[04-multi-tenant-docs-copilot](04-multi-tenant-docs-copilot/)** | RAG-as-a-service with *structural* tenant isolation — a separate Chroma collection and independently-fitted embedder per tenant, with a pytest suite proving cross-tenant leakage is impossible. |
 | **[05-audit-grade-compliance-rag](05-audit-grade-compliance-rag/)** | A 4-level citation-support auditor (L1-L4) that verifies a cited chunk is the current, non-superseded policy version, with a trace store and an audit-report generator. |
 | **[06-realtime-oncall-copilot](06-realtime-oncall-copilot/)** | Retrieval over runbooks and incident notes that change mid-incident — incremental upsert re-indexing under a hard per-stage latency budget. |
+
+## License
+
+Code is under the [MIT License](LICENSE). Lessons and other course content are under [CC BY 4.0](LICENSE-CONTENT).
