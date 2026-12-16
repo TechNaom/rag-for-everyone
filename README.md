@@ -4,7 +4,7 @@ Free, interactive RAG course and build-in-public engineering track for
 new-age learners: visual lessons, prompt-testing labs, retrieval experiments,
 evaluation practice, interview prep, and portfolio projects.
 
-🔗 **RAG for Everyone Live UI:** <https://technaom.github.io/rag-for-everyone/>
+<img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/icons/link.svg" width="16" height="16" align="center" alt=""> **RAG for Everyone Live UI:** <https://technaom.github.io/rag-for-everyone/>
 
 This course should follow the same philosophy as `python-for-everyone`:
 
