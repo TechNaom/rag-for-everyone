@@ -21,6 +21,42 @@ not for lesson content. All examples, stories, exercises, projects, and
 thought-process journals in this course must be original to RAG, GenAI systems,
 prompt testing, retrieval, evaluation, and production AI engineering.
 
+## How to use this course
+
+**Just want to learn?** Nothing to install, no sign-up.
+
+1. Open the [course website](https://technaom.github.io/rag-for-everyone/) and click **Start Chapter 1**.
+2. In each chapter, read the lesson, take the quiz, then do the exercise, the practice and, where there is one, the project.
+3. Finish with the interview questions, and say your answers out loud.
+4. See all 28 chapters in the [roadmap](https://technaom.github.io/rag-for-everyone/docs/curriculum/index.html).
+
+**Want to run the code too?**
+
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer. On Windows, tick **Add Python to PATH**.
+2. On this page, click **Code**, then **Download ZIP**, and extract it.
+3. Open a terminal in the extracted folder and run:
+
+```bash
+cd chapters/chapter-01-why-rag-exists/exercises
+python solution.py
+```
+
+On Mac or Linux, type `python3` in place of `python`. Every chapter works the same way: write your answer in `starter.py`, then compare it with `solution.py`.
+The exercise solutions run with plain Python, so there is nothing more to install.
+
+**Want to try a working RAG system?** From the main folder:
+
+```bash
+cd 01-policy-rag-poc
+python -m pip install -r requirements.txt
+python src/vectorstore.py
+python src/main.py
+```
+
+Ask a question such as `How many days of annual leave do I get?` and you will see which policy
+sections it found. For a written answer as well, run [Ollama](https://ollama.com) or add a Groq key. The
+[project README](01-policy-rag-poc/README.md) shows how. Without either, you still see the sections, followed by an "Ollama request failed" line.
+
 ## Production depth standard
 
 This is not a shallow intro course. It must be useful for senior professionals
