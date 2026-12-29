@@ -1,0 +1,122 @@
+{
+ "page": "chapters/chapter-27-deployment-patterns/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "An airline has a new program for its planes. Where does it go first?",
+     "options": [
+      "Into all planes tonight",
+      "Into a few planes"
+     ],
+     "right": 1,
+     "yes": "Yes. And if all is well, into the others.",
+     "no": "And if there is a mistake in it?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Slowly to everybody",
+     "stops": [
+      {
+       "art": "box",
+       "name": "A new version",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Test at home",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "5 of 100 users",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "house",
+       "name": "Everybody",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "Back to the old",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Version 8",
+       "say": "Code, prompt and store belong together. This is version 8."
+      },
+      {
+       "at": 1,
+       "card": "Version 8",
+       "say": "First it runs only at your place."
+      },
+      {
+       "at": 2,
+       "card": "Version 8",
+       "say": "Then five of a hundred users get it. You watch closely."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Something is strange? Then back to version 7, in a minute.",
+       "lit": [
+        2,
+        4
+       ]
+      },
+      {
+       "at": 3,
+       "card": "Version 8",
+       "say": "All is well. Now everybody gets it."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "api": [
+   {
+    "pick": {
+     "q": "Where does the secret key live?",
+     "options": [
+      "In the page in the browser",
+      "Behind it, on your server"
+     ],
+     "right": 1,
+     "yes": "Yes. What is in the browser, everybody can read.",
+     "no": "Every visitor can look into that page."
+    }
+   }
+  ]
+ }
+}

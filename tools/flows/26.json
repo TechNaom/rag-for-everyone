@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-26-observability-and-cost/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "When do you look at the fuel in your car?",
+     "options": [
+      "Now and then, on the way",
+      "When it stops"
+     ],
+     "right": 0,
+     "yes": "Yes. A running AI needs such a dashboard too.",
+     "no": "That is a bit late!"
+    }
+   }
+  ],
+  "latency": [
+   {
+    "pick": {
+     "q": "An answer takes 6 seconds. The search needs 1, the AI needs 5. What do you make faster?",
+     "options": [
+      "The search",
+      "The part of the AI"
+     ],
+     "right": 1,
+     "yes": "Yes. For example with fewer pages to read.",
+     "no": "Even if it takes no time at all, 5 seconds are left."
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Every question gets a number",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Number 81",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "Time of each step",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "coin",
+       "name": "What it cost",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "chip",
+       "name": "The dashboard",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "A question",
+       "say": "A question comes in."
+      },
+      {
+       "at": 1,
+       "card": "No. 81",
+       "say": "It gets a number and keeps it all the way."
+      },
+      {
+       "at": 2,
+       "card": "1 s + 5 s",
+       "say": "Every step writes down how long it took."
+      },
+      {
+       "at": 3,
+       "card": "2 cents",
+       "say": "And what it cost."
+      },
+      {
+       "at": 4,
+       "card": "Today: 900 questions",
+       "say": "All of them together show you: what is slow, and what is expensive?"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

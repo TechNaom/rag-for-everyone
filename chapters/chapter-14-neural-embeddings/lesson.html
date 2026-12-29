@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 14</span>
 <h2>Real-Life Analogy: A Skilled Translator</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One says \"stop the access\", the other \"take the rights away\". What does a good translator hear?", "options": ["Two different things", "The same thing"], "right": 1, "yes": "Yes. Such a model works like that translator.", "no": "The words are different. And the meaning?"}</script></div>
+<!-- /moving pictures -->
 <p>Imagine two people describe the same thing differently. One says "terminate employee access." Another says "remove the user's permissions." A skilled translator understands they are close ideas.</p>
 <p>Neural embeddings act like that translator for retrieval. They help the system recognize similar meanings across different wording. But a translator can still misunderstand domain rules, miss a rare code, or use the wrong context. That is why we still evaluate.</p>
 <div class="quick-recap"><span class="label">Mental picture</span><ul><li>TF-IDF listens for word overlap.</li><li>Neural embeddings listen for learned meaning.</li><li>Hybrid retrieval listens for both.</li><li>Evaluation decides which behavior is reliable.</li></ul></div>
@@ -60,6 +63,9 @@
 <section id="dimensions" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 14</span>
 <h2>Dimensions and Vector Stores</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Old pieces have 384 numbers, the new model makes 768. Can you compare them?", "options": ["No, make all of them again", "Yes, just compare"], "right": 0, "yes": "Yes. Old and new are on different maps.", "no": "How do you compare a street in Paris with a map of Delhi?"}</script></div>
+<!-- /moving pictures -->
 <p>Every embedding model outputs vectors with a fixed number of dimensions. Your vector store collection is usually created for one dimension size. If the model changes and dimensions change, the collection must change too.</p>
 <div class="diagram-card"><h3>Dimension compatibility</h3><pre><code>model A -> 384 dimensions
 model B -> 768 dimensions
@@ -106,6 +112,9 @@ risk queries             -> stale, restricted, safety-sensitive content</code></
 <section id="migration" class="subtopic">
 <span class="subtopic-label">Sub-topic 9 of 14</span>
 <h2>Re-Indexing and Migration</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Changing the model without trouble", "stops": [{"art": "map", "name": "The old map", "col": 0, "lane": 0}, {"art": "gear", "name": "New model", "col": 1, "lane": 0}, {"art": "map", "name": "The new map", "col": 2, "lane": 0}, {"art": "question", "name": "Which is better?", "col": 3, "lane": 0}, {"art": "yes", "name": "Switch over", "col": 4, "lane": 0}, {"art": "clock", "name": "Keep the old one", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5]], "steps": [{"at": 0, "card": "10,000 pieces", "say": "The old map is in use. Users are working with it."}, {"at": 1, "card": "10,000 pieces", "say": "Quietly, the new model reads all the pieces again."}, {"at": 2, "card": "10,000 pieces", "say": "A second map is ready. Nobody uses it yet."}, {"at": 3, "card": "100 questions", "say": "Ask both the same hundred questions."}, {"at": null, "card": "", "say": "Keep the old map for a while. If something goes wrong, you go back in a minute.", "lit": [5]}, {"at": 4, "card": "The new map", "say": "The new one is better. Now switch."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <p>Changing embedding models is not a small config tweak. It changes the vector space. A safe migration treats the new embedding model as a new index release.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Prepare</span><h3>Version everything</h3><p>Model, dimension, chunker, metadata schema, corpus version, and index id.</p></div><div class="depth-panel"><span>Build</span><h3>Create a parallel index</h3><p>Do not overwrite the existing production index until the new one passes evals.</p></div><div class="depth-panel"><span>Compare</span><h3>Run shadow queries</h3><p>Compare old and new retrieval on golden queries and sampled real queries.</p></div><div class="depth-panel"><span>Release</span><h3>Gate and roll back</h3><p>Ship gradually, monitor failures, and keep the old index available.</p></div></div>
 </section>
@@ -150,6 +159,18 @@ risk queries             -> stale, restricted, safety-sensitive content</code></
 </section>
 
 <p>Next, test embedding-model judgment in the quiz, then build a model-selection scorecard in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1908.10084">Sentence-BERT</a> <span>Reimers and Gurevych, 2019</span><br>How sentences get their place on the map.</li>
+    <li><a href="https://arxiv.org/abs/2210.07316">MTEB: Massive Text Embedding Benchmark</a> <span>Muennighoff and others, 2022</span><br>How such models are compared.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-13-local-tfidf-svd-embeddings/project/index.html">&larr; Chapter 13 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

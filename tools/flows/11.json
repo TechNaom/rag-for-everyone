@@ -1,0 +1,130 @@
+{
+ "page": "chapters/chapter-11-chunking-failure-analysis/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "\"I am tired\", says the patient. What does a good doctor do?",
+     "options": [
+      "Asks questions first",
+      "Gives a pill at once"
+     ],
+     "right": 0,
+     "yes": "Yes. A bad answer from an AI is only the symptom too.",
+     "no": "Which pill? The reason is still unknown."
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Find out why, then repair",
+     "stops": [
+      {
+       "art": "no",
+       "name": "A bad answer",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Look at the pieces",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Why?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Change one thing",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Test all again",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "\"Everybody gets it\"",
+       "say": "The AI said: \"Everybody gets it.\" That is wrong."
+      },
+      {
+       "at": 1,
+       "card": "\"Everybody gets it\"",
+       "say": "Which pieces did it have? Look at them."
+      },
+      {
+       "at": 2,
+       "card": "The rest is missing",
+       "say": "The next piece says: \"Not in the first three months.\" It never came."
+      },
+      {
+       "at": 3,
+       "card": "Bring the neighbour",
+       "say": "So change one thing: bring the neighbour piece too."
+      },
+      {
+       "at": 4,
+       "card": "All questions",
+       "say": "Then test all the questions, not only this one."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Is it better, and nothing else is worse? Then keep it.",
+       "lit": [
+        4
+       ]
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "decision": [
+   {
+    "pick": {
+     "q": "One answer is bad. You make all the pieces bigger. What can happen?",
+     "options": [
+      "Ten other answers get worse",
+      "Nothing"
+     ],
+     "right": 0,
+     "yes": "Yes. First look why, then change.",
+     "no": "All 10,000 pieces are different now. Is that nothing?"
+    }
+   }
+  ]
+ }
+}

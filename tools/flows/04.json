@@ -1,0 +1,147 @@
+{
+ "page": "chapters/chapter-04-rag-execution-pipelines/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "When does a good kitchen cut the vegetables?",
+     "options": [
+      "Before the guests come",
+      "When the guest is waiting"
+     ],
+     "right": 0,
+     "yes": "Yes. RAG prepares its papers early too.",
+     "no": "How long does the guest wait then?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Before and after the question",
+     "stops": [
+      {
+       "art": "book",
+       "name": "Papers",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Cut in pieces",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "The store",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Best pieces",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "Answer",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5,
+       2
+      ]
+     ],
+     "steps": [
+      {
+       "at": null,
+       "card": "",
+       "say": "There are two roads. The first one is done early, before anybody asks.",
+       "lit": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "at": 0,
+       "card": "All papers",
+       "say": "At night: take all the papers."
+      },
+      {
+       "at": 1,
+       "card": "Small pieces",
+       "say": "Cut them into small pieces."
+      },
+      {
+       "at": 2,
+       "card": "Small pieces",
+       "say": "And put them in order into the store."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "In the morning a question comes. Now the second road begins.",
+       "lit": [
+        5,
+        2
+       ]
+      },
+      {
+       "at": 3,
+       "card": "3 pieces",
+       "say": "The store gives the best pieces."
+      },
+      {
+       "at": 4,
+       "card": "The answer",
+       "say": "And the answer is there in seconds."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "fallbacks": [
+   {
+    "pick": {
+     "q": "The search finds nothing good. What is the best plan?",
+     "options": [
+      "Say so, and name a person to ask",
+      "Take the least bad page"
+     ],
+     "right": 0,
+     "yes": "Yes. And plan it before it happens.",
+     "no": "The least bad page can still be quite wrong."
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "page": "chapters/chapter-14-neural-embeddings/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "One says \"stop the access\", the other \"take the rights away\". What does a good translator hear?",
+     "options": [
+      "Two different things",
+      "The same thing"
+     ],
+     "right": 1,
+     "yes": "Yes. Such a model works like that translator.",
+     "no": "The words are different. And the meaning?"
+    }
+   }
+  ],
+  "dimensions": [
+   {
+    "pick": {
+     "q": "Old pieces have 384 numbers, the new model makes 768. Can you compare them?",
+     "options": [
+      "No, make all of them again",
+      "Yes, just compare"
+     ],
+     "right": 0,
+     "yes": "Yes. Old and new are on different maps.",
+     "no": "How do you compare a street in Paris with a map of Delhi?"
+    }
+   }
+  ],
+  "migration": [
+   {
+    "flow": {
+     "title": "Changing the model without trouble",
+     "stops": [
+      {
+       "art": "map",
+       "name": "The old map",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "New model",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The new map",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Which is better?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Switch over",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "Keep the old one",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "10,000 pieces",
+       "say": "The old map is in use. Users are working with it."
+      },
+      {
+       "at": 1,
+       "card": "10,000 pieces",
+       "say": "Quietly, the new model reads all the pieces again."
+      },
+      {
+       "at": 2,
+       "card": "10,000 pieces",
+       "say": "A second map is ready. Nobody uses it yet."
+      },
+      {
+       "at": 3,
+       "card": "100 questions",
+       "say": "Ask both the same hundred questions."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Keep the old map for a while. If something goes wrong, you go back in a minute.",
+       "lit": [
+        5
+       ]
+      },
+      {
+       "at": 4,
+       "card": "The new map",
+       "say": "The new one is better. Now switch."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ]
+ }
+}

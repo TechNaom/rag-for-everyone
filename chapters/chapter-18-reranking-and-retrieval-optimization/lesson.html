@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 14</span>
 <h2>Real-Life Analogy: Hiring Shortlist</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "200 people apply for one job. How do you find the best?", "options": ["Talk to all 200 for an hour", "A quick look, then talk to 10"], "right": 1, "yes": "Yes. First quick and wide, then slow and careful.", "no": "That is 200 hours!"}</script></div>
+<!-- /moving pictures -->
 <p>First-stage retrieval is like collecting resumes from a big job board. You want a wide enough pool so strong candidates are not missed. Reranking is the hiring panel reading the shortlist carefully and deciding who truly fits the role.</p>
 <p>If the right candidate never enters the shortlist, the panel cannot choose them. If the shortlist is too big, the panel becomes slow and expensive. The art is choosing the right candidate pool size.</p>
 </section>
@@ -70,6 +73,9 @@
 <section id="when" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 14</span>
 <h2>When Reranking Helps</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The right page is not among the 50. Does careful reading help?", "options": ["Yes, it finds it", "No, it was never there"], "right": 1, "yes": "Yes. Then the first search has to get better.", "no": "It can only sort what lies on the table."}</script></div>
+<!-- /moving pictures -->
 <div class="real-world"><span class="label">Good fit</span><ul><li>Gold evidence appears in top 50 but not top 5.</li><li>Dense and sparse retrieval produce mixed candidate quality.</li><li>Many candidates are related but only a few directly answer the query.</li><li>High-risk answers need stronger evidence ordering before prompt assembly.</li><li>Context budget is tight and every chunk must earn its place.</li></ul></div>
 <div class="mentor-note"><strong>Mentor note:</strong> if the correct evidence is not in the candidate pool at all, fix retrieval, chunking, filters, or query rewriting first.</div>
 </section>
@@ -77,6 +83,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 14</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "First wide, then careful", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "book", "name": "Quick search", "col": 1, "lane": 0}, {"art": "page", "name": "50 pages", "col": 2, "lane": 0}, {"art": "robot", "name": "Read carefully", "col": 3, "lane": 0}, {"art": "star", "name": "The best 5", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "Refund after 30 days?", "say": "Somebody asks about a refund."}, {"at": 1, "card": "Refund after 30 days?", "say": "The quick search looks at everything, but only for a moment."}, {"at": 2, "card": "50 pages", "say": "50 pages could fit. The right one is number 14."}, {"at": 3, "card": "50 pages", "say": "Now a second model reads each one together with the question."}, {"at": 4, "card": "The right one: no. 1", "say": "Number 14 moves up to number 1."}]}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/reranking-and-retrieval-optimization.svg" alt="Reranking architecture showing query, broad retrieval, candidate pool, reranker, dedupe, final context, citations, and eval loop"><figcaption>Reranking improves precision after broad retrieval, then sends a smaller, stronger evidence set to the prompt.</figcaption></figure>
 </section>
 
@@ -139,6 +148,18 @@
 </section>
 
 <p>Next, test reranking judgment in the quiz, then build a reranking policy planner in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1901.04085">Passage Re-ranking with BERT</a> <span>Nogueira and Cho, 2019</span><br>The idea of the second, careful reading.</li>
+    <li><a href="https://arxiv.org/abs/2104.08663">BEIR: a benchmark for searching in many fields</a> <span>Thakur and others, 2021</span><br>How much it helps in many fields.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-17-hybrid-search-and-query-routing/project/index.html">&larr; Chapter 17 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

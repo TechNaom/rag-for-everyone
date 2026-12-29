@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-01-why-rag-exists/lesson.html",
+ "after": {
+  "problem": [
+   {
+    "flow": {
+     "title": "Ask an AI about your own papers",
+     "stops": [
+      {
+       "art": "person",
+       "name": "Meena",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The AI",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Office papers",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "The right page",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "How many free days?",
+       "say": "Meena asks: \"How many free days do I have?\""
+      },
+      {
+       "at": 1,
+       "card": "How many free days?",
+       "say": "The AI never saw her office papers. It could only guess."
+      },
+      {
+       "at": 2,
+       "card": "How many free days?",
+       "say": "So first it goes to the papers."
+      },
+      {
+       "at": 3,
+       "card": "24 days a year",
+       "say": "It finds the right page."
+      },
+      {
+       "at": 4,
+       "card": "24 days, see page 3",
+       "say": "Now it answers from the page, and it says where it stands. That is RAG."
+      }
+     ]
+    }
+   }
+  ],
+  "memory-vs-context": [
+   {
+    "pick": {
+     "q": "An exam with your books closed, or with your books open. What is RAG?",
+     "options": [
+      "Books closed",
+      "Books open"
+     ],
+     "right": 1,
+     "yes": "Yes. The AI may look before it answers.",
+     "no": "Then it has only its memory. What does RAG add?"
+    }
+   }
+  ],
+  "northkeep": [
+   {
+    "pick": {
+     "q": "The answer is not in the papers. What should the AI say?",
+     "options": [
+      "\"I cannot find it.\"",
+      "Its best guess"
+     ],
+     "right": 0,
+     "yes": "Yes. An honest \"no\" is better than a nice mistake.",
+     "no": "And if Meena plans her holidays with that guess?"
+    }
+   }
+  ]
+ }
+}

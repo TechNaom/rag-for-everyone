@@ -1,0 +1,588 @@
+{
+ "links": {
+  "rag": [
+   "https://arxiv.org/abs/2005.11401",
+   "Retrieval-Augmented Generation",
+   "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "Lewis and others, 2020"
+  ],
+  "middle": [
+   "https://arxiv.org/abs/2307.03172",
+   "Lost in the Middle",
+   "Lost in the Middle: How Language Models Use Long Contexts",
+   "Liu and others, 2023"
+  ],
+  "word2vec": [
+   "https://arxiv.org/abs/1301.3781",
+   "Efficient Estimation of Word Representations",
+   "Efficient Estimation of Word Representations in Vector Space",
+   "Mikolov and others, 2013"
+  ],
+  "sbert": [
+   "https://arxiv.org/abs/1908.10084",
+   "Sentence-BERT",
+   "Sentence-BERT",
+   "Reimers and Gurevych, 2019"
+  ],
+  "hnsw": [
+   "https://arxiv.org/abs/1603.09320",
+   "Hierarchical Navigable Small World",
+   "Approximate nearest neighbor search with HNSW graphs",
+   "Malkov and Yashunin, 2016"
+  ],
+  "chroma": [
+   "https://docs.trychroma.com/docs/overview/introduction",
+   "Chroma",
+   "Chroma documentation",
+   "Chroma"
+  ],
+  "ragas": [
+   "https://arxiv.org/abs/2309.15217",
+   "Automated Evaluation of Retrieval Augmented Generation",
+   "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+   "Es and others, 2023"
+  ],
+  "contextual": [
+   "https://www.anthropic.com/news/contextual-retrieval",
+   "Contextual Retrieval",
+   "Introducing Contextual Retrieval",
+   "Anthropic, 2024"
+  ],
+  "injection": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+   "Prompt Injection Prevention",
+   "LLM Prompt Injection Prevention Cheat Sheet",
+   "OWASP"
+  ],
+  "indirect": [
+   "https://arxiv.org/abs/2302.12173",
+   "Indirect Prompt Injection",
+   "Not what you've signed up for: Indirect Prompt Injection",
+   "Greshake and others, 2023"
+  ],
+  "authz": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+   "Authorization",
+   "Authorization Cheat Sheet",
+   "OWASP"
+  ],
+  "judge": [
+   "https://arxiv.org/abs/2306.05685",
+   "Judging LLM-as-a-Judge",
+   "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+   "Zheng and others, 2023"
+  ],
+  "checklist": [
+   "https://arxiv.org/abs/2005.04118",
+   "Behavioral Testing of NLP models with CheckList",
+   "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+   "Ribeiro and others, 2020"
+  ],
+  "develop": [
+   "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+   "evaluations",
+   "Define success and build evaluations",
+   "Claude documentation"
+  ],
+  "canary": [
+   "https://sre.google/workbook/canarying-releases/",
+   "Canar",
+   "Canarying Releases",
+   "Google, SRE Workbook"
+  ],
+  "sremon": [
+   "https://sre.google/sre-book/monitoring-distributed-systems/",
+   "Monitoring",
+   "Monitoring Distributed Systems",
+   "Google, SRE Book"
+  ],
+  "postmortem": [
+   "https://sre.google/sre-book/postmortem-culture/",
+   "Postmortem Culture",
+   "Postmortem Culture: Learning from Failure",
+   "Google, SRE Book"
+  ],
+  "caching": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "Prompt caching",
+   "Prompt caching",
+   "Claude documentation"
+  ],
+  "hallusurvey": [
+   "https://arxiv.org/abs/2311.05232",
+   "Survey on Hallucination in Large Language Models",
+   "A Survey on Hallucination in Large Language Models",
+   "Huang and others, 2023"
+  ],
+  "promptguide": [
+   "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+   "Prompt engineering",
+   "Prompt engineering overview",
+   "Claude documentation"
+  ],
+  "nist": [
+   "https://www.nist.gov/itl/ai-risk-management-framework",
+   "AI Risk Management Framework",
+   "AI Risk Management Framework",
+   "NIST, the US standards institute"
+  ],
+  "rules": [
+   "https://developers.google.com/machine-learning/guides/rules-of-ml",
+   "Rules of Machine Learning",
+   "Rules of Machine Learning",
+   "Martin Zinkevich, Google"
+  ],
+  "readme": [
+   "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+   "README",
+   "About README files",
+   "GitHub documentation"
+  ],
+  "keys": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+   "Secrets Management",
+   "Secrets Management Cheat Sheet",
+   "OWASP"
+  ],
+  "selfrag": [
+   "https://arxiv.org/abs/2310.11511",
+   "Self-RAG",
+   "Self-RAG: Learning to Retrieve, Generate, and Critique",
+   "Asai and others, 2023"
+  ],
+  "crag": [
+   "https://arxiv.org/abs/2401.15884",
+   "Corrective Retrieval Augmented Generation",
+   "Corrective Retrieval Augmented Generation",
+   "Yan and others, 2024"
+  ],
+  "ragsurvey": [
+   "https://arxiv.org/abs/2312.10997",
+   "Retrieval-Augmented Generation for Large Language Models: A Survey",
+   "Retrieval-Augmented Generation for LLMs: A Survey",
+   "Gao and others, 2023"
+  ],
+  "datasheets": [
+   "https://arxiv.org/abs/1803.09010",
+   "Datasheets for Datasets",
+   "Datasheets for Datasets",
+   "Gebru and others, 2018"
+  ],
+  "unstructured": [
+   "https://docs.unstructured.io/",
+   "Unstructured",
+   "Unstructured documentation",
+   "Unstructured"
+  ],
+  "docling": [
+   "https://arxiv.org/abs/2408.09869",
+   "Docling Technical Report",
+   "Docling Technical Report",
+   "IBM Research, 2024"
+  ],
+  "dublin": [
+   "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/",
+   "DCMI Metadata Terms",
+   "DCMI Metadata Terms",
+   "Dublin Core"
+  ],
+  "raptor": [
+   "https://arxiv.org/abs/2401.18059",
+   "RAPTOR",
+   "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+   "Sarthi and others, 2024"
+  ],
+  "tfidf": [
+   "https://scikit-learn.org/stable/modules/feature_extraction.html",
+   "Feature extraction",
+   "Feature extraction from text",
+   "scikit-learn"
+  ],
+  "svd": [
+   "https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html",
+   "TruncatedSVD",
+   "TruncatedSVD",
+   "scikit-learn"
+  ],
+  "fusion": [
+   "https://arxiv.org/abs/2210.11934",
+   "An Analysis of Fusion Functions for Hybrid Retrieval",
+   "An Analysis of Fusion Functions for Hybrid Retrieval",
+   "Bruch, Gai and Ingber, 2022"
+  ],
+  "metrics": [
+   "https://scikit-learn.org/stable/modules/model_evaluation.html",
+   "Metrics and scoring",
+   "Metrics and scoring",
+   "scikit-learn"
+  ],
+  "mteb": [
+   "https://arxiv.org/abs/2210.07316",
+   "MTEB",
+   "MTEB: Massive Text Embedding Benchmark",
+   "Muennighoff and others, 2022"
+  ],
+  "faiss": [
+   "https://arxiv.org/abs/2401.08281",
+   "Faiss library",
+   "The Faiss library",
+   "Douze and others, 2024"
+  ],
+  "beir": [
+   "https://arxiv.org/abs/2104.08663",
+   "BEIR",
+   "BEIR: a benchmark for searching in many fields",
+   "Thakur and others, 2021"
+  ],
+  "hyde": [
+   "https://arxiv.org/abs/2212.10496",
+   "Zero-Shot Dense Retrieval",
+   "Precise Zero-Shot Dense Retrieval (HyDE)",
+   "Gao and others, 2022"
+  ],
+  "dpr": [
+   "https://arxiv.org/abs/2004.04906",
+   "Dense Passage Retrieval",
+   "Dense Passage Retrieval for Open-Domain Question Answering",
+   "Karpukhin and others, 2020"
+  ],
+  "bertrank": [
+   "https://arxiv.org/abs/1901.04085",
+   "Passage Re-ranking with BERT",
+   "Passage Re-ranking with BERT",
+   "Nogueira and Cho, 2019"
+  ],
+  "abstain": [
+   "https://arxiv.org/abs/2404.10960",
+   "Uncertainty",
+   "Uncertainty-based abstention: when a model should not answer",
+   "2024"
+  ],
+  "alce": [
+   "https://arxiv.org/abs/2305.14627",
+   "Generate Text with Citations",
+   "Enabling Large Language Models to Generate Text with Citations",
+   "Gao and others, 2023"
+  ],
+  "otelgen": [
+   "https://opentelemetry.io/docs/concepts/signals/traces/",
+   "Traces",
+   "Traces",
+   "OpenTelemetry"
+  ]
+ },
+ "lessons": {
+  "01": [
+   [
+    "rag",
+    "The paper that gave RAG its name."
+   ],
+   [
+    "hallusurvey",
+    "Why models invent things, and what helps."
+   ]
+  ],
+  "02": [
+   [
+    "ragsurvey",
+    "All the steps of RAG, with their names."
+   ],
+   [
+    "rag",
+    "The original two parts: search and write."
+   ]
+  ],
+  "03": [
+   [
+    "ragsurvey",
+    "From simple to advanced RAG."
+   ],
+   [
+    "selfrag",
+    "A model that decides when to search."
+   ],
+   [
+    "crag",
+    "What to do when the search was bad."
+   ]
+  ],
+  "04": [
+   [
+    "contextual",
+    "A real pipeline, step by step."
+   ],
+   [
+    "ragsurvey",
+    "The names of the steps before and after the search."
+   ]
+  ],
+  "05": [
+   [
+    "datasheets",
+    "Which questions a collection of papers should answer about itself."
+   ],
+   [
+    "nist",
+    "Why the origin of data is a question of risk."
+   ]
+  ],
+  "06": [
+   [
+    "docling",
+    "How a modern tool turns a PDF into clean text."
+   ],
+   [
+    "unstructured",
+    "The guide of a tool that reads many formats."
+   ]
+  ],
+  "07": [
+   [
+    "dublin",
+    "A well-known list of label names, such as creator and date."
+   ],
+   [
+    "chroma",
+    "How labels are used in a real store."
+   ]
+  ],
+  "08": [
+   [
+    "chroma",
+    "Add, change and delete pieces."
+   ],
+   [
+    "docling",
+    "The first station of the line."
+   ]
+  ],
+  "09": [
+   [
+    "contextual",
+    "Why a piece needs its context."
+   ],
+   [
+    "ragsurvey",
+    "The ways to cut, compared."
+   ]
+  ],
+  "10": [
+   [
+    "raptor",
+    "A tree of small and big pieces."
+   ],
+   [
+    "contextual",
+    "Another way to keep the context."
+   ]
+  ],
+  "11": [
+   [
+    "ragas",
+    "How to measure where it went wrong."
+   ],
+   [
+    "middle",
+    "Sometimes the right piece is there and still not used."
+   ]
+  ],
+  "12": [
+   [
+    "word2vec",
+    "The famous paper about words as numbers."
+   ],
+   [
+    "sbert",
+    "The same for whole sentences."
+   ]
+  ],
+  "13": [
+   [
+    "tfidf",
+    "The counting, with small examples."
+   ],
+   [
+    "svd",
+    "The pressing together."
+   ]
+  ],
+  "14": [
+   [
+    "sbert",
+    "How sentences get their place on the map."
+   ],
+   [
+    "mteb",
+    "How such models are compared."
+   ]
+  ],
+  "15": [
+   [
+    "hnsw",
+    "How a fast search finds near neighbours."
+   ],
+   [
+    "faiss",
+    "How a big store is built."
+   ],
+   [
+    "chroma",
+    "The guide of one store."
+   ]
+  ],
+  "16": [
+   [
+    "dpr",
+    "Search by meaning, in the well-known paper."
+   ],
+   [
+    "hyde",
+    "A trick: first imagine the answer, then search for it."
+   ]
+  ],
+  "17": [
+   [
+    "fusion",
+    "Ways to make one list out of two, compared."
+   ],
+   [
+    "beir",
+    "Why the search by words is still so strong."
+   ],
+   [
+    "contextual",
+    "Both searches together, measured."
+   ]
+  ],
+  "18": [
+   [
+    "bertrank",
+    "The idea of the second, careful reading."
+   ],
+   [
+    "beir",
+    "How much it helps in many fields."
+   ]
+  ],
+  "19": [
+   [
+    "middle",
+    "Why the order of the pages matters."
+   ],
+   [
+    "indirect",
+    "What a page with a hidden order can do."
+   ]
+  ],
+  "20": [
+   [
+    "promptguide",
+    "How to write clear rules."
+   ],
+   [
+    "alce",
+    "How well models name their pages."
+   ],
+   [
+    "abstain",
+    "When it is better not to answer."
+   ]
+  ],
+  "21": [
+   [
+    "checklist",
+    "Test one ability at a time."
+   ],
+   [
+    "develop",
+    "From a goal to a set of tests."
+   ]
+  ],
+  "22": [
+   [
+    "metrics",
+    "Precision, recall and ranking measures, with examples."
+   ],
+   [
+    "beir",
+    "The same measures in real use."
+   ]
+  ],
+  "23": [
+   [
+    "ragas",
+    "Measures for the answer and for the pages."
+   ],
+   [
+    "alce",
+    "How to check the named pages."
+   ],
+   [
+    "judge",
+    "How far you can trust an AI as a judge."
+   ]
+  ],
+  "24": [
+   [
+    "postmortem",
+    "How good teams learn from a mistake."
+   ],
+   [
+    "ragas",
+    "Measure each part separately."
+   ]
+  ],
+  "25": [
+   [
+    "authz",
+    "How to decide who may see what."
+   ],
+   [
+    "injection",
+    "Defence against hidden orders."
+   ],
+   [
+    "indirect",
+    "How such an attack works."
+   ]
+  ],
+  "26": [
+   [
+    "sremon",
+    "Which few numbers to watch first."
+   ],
+   [
+    "otelgen",
+    "One number that goes through all the steps."
+   ],
+   [
+    "caching",
+    "Pay less for text that you send again."
+   ]
+  ],
+  "27": [
+   [
+    "canary",
+    "A few users first, then everybody."
+   ],
+   [
+    "keys",
+    "Where a secret key belongs."
+   ]
+  ],
+  "28": [
+   [
+    "rules",
+    "Start simple, and measure early."
+   ],
+   [
+    "ragas",
+    "What to measure at the end."
+   ],
+   [
+    "readme",
+    "How to present your project."
+   ]
+  ]
+ }
+}

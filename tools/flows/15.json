@@ -1,0 +1,111 @@
+{
+ "page": "chapters/chapter-15-vector-stores-and-indexing-strategies/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "A warehouse with ten thousand boxes and no labels. You need one box. How long does it take?",
+     "options": [
+      "Very long",
+      "No problem"
+     ],
+     "right": 0,
+     "yes": "Yes. The store for a RAG needs labels too.",
+     "no": "Which box do you open first?"
+    }
+   }
+  ],
+  "indexes": [
+   {
+    "flow": {
+     "title": "How to search quickly in a big store",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The whole store",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "house",
+       "name": "The right corner",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "The nearest pieces",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Free days?",
+       "say": "A million pieces are in the store. Must we look at all?"
+      },
+      {
+       "at": 1,
+       "card": "Free days?",
+       "say": "With a small store: yes, look at every one. That is exact."
+      },
+      {
+       "at": 2,
+       "card": "Free days?",
+       "say": "With a big one we first go to the right corner."
+      },
+      {
+       "at": 3,
+       "card": "5 pieces",
+       "say": "And look only there. Very fast. But once in a while we miss one."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "So you choose: a little faster, or a little more exact.",
+       "lit": [
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "release": [
+   {
+    "pick": {
+     "q": "You build a new store. When do you throw the old one away?",
+     "options": [
+      "Before you start",
+      "When the new one has proved itself"
+     ],
+     "right": 1,
+     "yes": "Yes. Until then you can always go back.",
+     "no": "And if the new one is broken?"
+    }
+   }
+  ]
+ }
+}

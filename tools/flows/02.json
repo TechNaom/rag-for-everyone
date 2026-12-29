@@ -1,0 +1,148 @@
+{
+ "page": "chapters/chapter-02-rag-query-lifecycle/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "You ask at a reception desk. What does a good receptionist do first?",
+     "options": [
+      "Answers from memory",
+      "Finds out what you really need"
+     ],
+     "right": 1,
+     "yes": "Yes. And then looks in the right place.",
+     "no": "That is quick. But is it still true today?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "One question on its way",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "May they see it?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Search",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Best pages",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "AI writes",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "yes",
+       "name": "Check",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "cup",
+       "name": "Answer",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "May I see the logs?",
+       "say": "Somebody asks something."
+      },
+      {
+       "at": 1,
+       "card": "May I see the logs?",
+       "say": "First: what may this person see?"
+      },
+      {
+       "at": 2,
+       "card": "May I see the logs?",
+       "say": "Then the search looks only there."
+      },
+      {
+       "at": 3,
+       "card": "3 good pages",
+       "say": "The best pages go to the top."
+      },
+      {
+       "at": 4,
+       "card": "3 good pages",
+       "say": "The AI writes, with the pages in front of it."
+      },
+      {
+       "at": 5,
+       "card": "A draft",
+       "say": "Is every sentence really on the pages?"
+      },
+      {
+       "at": 6,
+       "card": "The answer",
+       "say": "Only now the person gets it."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "execution": [
+   {
+    "pick": {
+     "q": "The answer was wrong. Where do you look first?",
+     "options": [
+      "Always at the AI",
+      "At every step, one by one"
+     ],
+     "right": 1,
+     "yes": "Yes. Perhaps the search brought the wrong page.",
+     "no": "The AI spoke last. But who gave it the pages?"
+    }
+   }
+  ]
+ }
+}

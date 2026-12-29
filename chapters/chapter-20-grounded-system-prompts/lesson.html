@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 15</span>
 <h2>Real-Life Analogy: Security Guard</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A guard at the door looks at badges. What is the badge of a sentence in the answer?", "options": ["The page it comes from", "Nice words"], "right": 0, "yes": "Yes. No page, no entry.", "no": "Anybody can use nice words."}</script></div>
+<!-- /moving pictures -->
 <p>Think of the grounded system prompt as a security guard at the entrance of the answer. The guard checks: is this claim supported by a valid badge, meaning a source citation? Is the requested action allowed? Is the visitor trying to sneak in instructions from a document?</p>
 <p>A good guard is calm, consistent, and clear. It does not block everything. It lets valid answers through and stops unsupported ones before they become production incidents.</p>
 </section>
@@ -76,6 +79,9 @@
 <section id="conflicts" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 15</span>
 <h2>Conflict Handling</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Page 1 says 20 days, page 4 says 24 days. What should the AI say?", "options": ["22 days, the middle", "Name both, and which is newer"], "right": 1, "yes": "Yes. Then you can see it for yourself.", "no": "Nobody ever wrote 22!"}</script></div>
+<!-- /moving pictures -->
 <p>Production RAG systems often retrieve conflicting evidence: old policy vs new policy, public FAQ vs enterprise contract, support note vs legal addendum. The prompt should define how to respond.</p>
 <div class="diagram-card"><h3>Conflict response pattern</h3><pre><code>If sources conflict:
   1. Prefer higher-authority and newer sources when metadata is clear.
@@ -116,6 +122,9 @@ Output:
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 10 of 15</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Three rules for the AI", "stops": [{"art": "page", "name": "The pages", "col": 0, "lane": 0}, {"art": "lock", "name": "The rules", "col": 1, "lane": 0}, {"art": "robot", "name": "The AI", "col": 2, "lane": 0}, {"art": "question", "name": "Is it on a page?", "col": 3, "lane": 0}, {"art": "yes", "name": "Say it + the page", "col": 4, "lane": 0}, {"art": "no", "name": "Say: not found", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5]], "steps": [{"at": 0, "card": "4 pages", "say": "Four pages are ready."}, {"at": 1, "card": "4 pages + rules", "say": "The rules go on top: use only these pages. Name the page. If it is not there, say so."}, {"at": 2, "card": "4 pages + rules", "say": "The AI reads the rules first, then the pages."}, {"at": 3, "card": "\"24 free days\"", "say": "Before each sentence it asks: is that on a page?"}, {"at": null, "card": "", "say": "Not on a page? Then the honest answer is: I cannot find it.", "lit": [3, 5]}, {"at": 4, "card": "24 days (page 2)", "say": "It is. So it says it, with the page."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/grounded-system-prompts.svg" alt="Grounded prompt architecture showing system rules, context pack, user question, model answer, citations, refusal checks, and eval traces"><figcaption>The grounded system prompt sits between the context pack and the answer, enforcing evidence use, citation behavior, and refusal conditions.</figcaption></figure>
 </section>
 
@@ -160,6 +169,19 @@ Output:
 </section>
 
 <p>Next, test prompt behavior in the quiz, then build a reusable grounded prompt policy in the exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Prompt engineering overview</a> <span>Claude documentation</span><br>How to write clear rules.</li>
+    <li><a href="https://arxiv.org/abs/2305.14627">Enabling Large Language Models to Generate Text with Citations</a> <span>Gao and others, 2023</span><br>How well models name their pages.</li>
+    <li><a href="https://arxiv.org/abs/2404.10960">Uncertainty-based abstention: when a model should not answer</a> <span>2024</span><br>When it is better not to answer.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-19-context-injection/project/index.html">&larr; Chapter 19 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

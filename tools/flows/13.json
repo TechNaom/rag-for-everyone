@@ -1,0 +1,122 @@
+{
+ "page": "chapters/chapter-13-local-tfidf-svd-embeddings/lesson.html",
+ "after": {
+  "tfidf": [
+   {
+    "pick": {
+     "q": "The word \"the\" is in every book. Does it help you to find the right one?",
+     "options": [
+      "Yes, it is there so often",
+      "No, it is everywhere"
+     ],
+     "right": 1,
+     "yes": "Yes. A rare word tells you more.",
+     "no": "Often, yes. But which book has it, and which not?"
+    }
+   }
+  ],
+  "workflow": [
+   {
+    "flow": {
+     "title": "A search without the internet",
+     "stops": [
+      {
+       "art": "book",
+       "name": "Your papers",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "chip",
+       "name": "Count the words",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Press together",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The map",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "4 papers",
+       "say": "Everything stays on your own computer."
+      },
+      {
+       "at": 1,
+       "card": "20,000 numbers",
+       "say": "Which words are rare and important? Count them."
+      },
+      {
+       "at": 2,
+       "card": "100 numbers",
+       "say": "That is a very long list. Press it together, so that similar words share a place."
+      },
+      {
+       "at": 3,
+       "card": "100 numbers",
+       "say": "Now every paper has its place on the map."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "The question must go through the same counting and pressing. Or it lands on another map!",
+       "lit": [
+        4,
+        3
+       ]
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "limits": [
+   {
+    "pick": {
+     "q": "The page says \"make new passwords\". You ask how to \"renew your secret words\". Does this simple search find it?",
+     "options": [
+      "Surely",
+      "Perhaps not"
+     ],
+     "right": 1,
+     "yes": "Yes. It counts words. It does not know that both mean the same.",
+     "no": "Compare the words. How many are equal?"
+    }
+   }
+  ]
+ }
+}

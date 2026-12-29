@@ -55,6 +55,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: A Passport for Every Chunk</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "What does a passport tell?", "options": ["Your whole life", "A few facts that others can check"], "right": 1, "yes": "Yes. Every piece of text gets such a passport.", "no": "That would be a thick passport! What does the officer look at?"}</script></div>
+<!-- /moving pictures -->
 <p>A passport does not contain your whole life story. It contains structured facts that let systems make decisions: name, country, date of birth, document number, issue date, expiry date, and authority.</p>
 <p>Metadata is the passport for a chunk. It tells the retrieval system: where this chunk came from, what it belongs to, who can use it, whether it is expired, and how to cite it.</p>
 <div class="quick-recap"><span class="label">Quick recap</span><ul><li>Text carries meaning.</li><li>Metadata carries control.</li><li>Production RAG needs both.</li></ul></div>
@@ -112,6 +115,9 @@
 <section id="versioning" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 11</span>
 <h2>Versioning, Freshness, and Time-Aware Retrieval</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Two pages: the rule from 2024 and the rule from 2026. Which one does the AI take?", "options": ["The label with the date decides", "The one with the nicer text"], "right": 0, "yes": "Yes. Without a date it cannot know.", "no": "Both sound right. What tells you which one is valid today?"}</script></div>
+<!-- /moving pictures -->
 <p>Many production questions are time-sensitive. "What is the policy?" often really means "What is the approved policy for this user, region, product, and date?"</p>
 <div class="diagram-card"><h3>Freshness decision flow</h3><pre><code>Question has time constraint?
   -> apply effective_from / expires_at filters
@@ -124,6 +130,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A small label does a big job", "stops": [{"art": "page", "name": "A piece of text", "col": 0, "lane": 0}, {"art": "star", "name": "Its label", "col": 1, "lane": 0}, {"art": "box", "name": "The store", "col": 2, "lane": 0}, {"art": "lock", "name": "Only fitting labels", "col": 3, "lane": 0}, {"art": "cup", "name": "The answer", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "24 free days", "say": "A piece of text. But from when? For whom?"}, {"at": 1, "card": "India, 2026, all staff", "say": "It gets a label: country, year, who may read it."}, {"at": 2, "card": "India, 2026, all staff", "say": "Text and label go into the store together."}, {"at": 3, "card": "India, 2026, all staff", "say": "Ravi in India asks. Only pieces with a fitting label can pass."}, {"at": 4, "card": "24 days, India, 2026", "say": "So he gets his own rule, not the one of another country."}]}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/metadata-design.svg" alt="Metadata design architecture showing parsed documents, schema validation, metadata enrichment, permission filters, and retrieval"><figcaption>Metadata is attached before indexing and used later for filtering, ranking, citations, access control, and evaluation.</figcaption></figure>
 <div class="diagram-card"><h3>Metadata in the RAG pipeline</h3><pre><code>Parsed document
   -> metadata extraction
@@ -172,6 +181,18 @@
 </section>
 
 <p>Next, test metadata judgment in the quiz, then build a metadata schema validator in exercises and the project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">DCMI Metadata Terms</a> <span>Dublin Core</span><br>A well-known list of label names, such as creator and date.</li>
+    <li><a href="https://docs.trychroma.com/docs/overview/introduction">Chroma documentation</a> <span>Chroma</span><br>How labels are used in a real store.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-06-parsing-and-cleaning/project/index.html">&larr; Chapter 6 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

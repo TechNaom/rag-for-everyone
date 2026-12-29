@@ -35,6 +35,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: A Library With Trusted Shelves</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Law books, old drafts and copies lie on one shelf without labels. What happens?", "options": ["You may take a wrong one", "Nothing, all are books"], "right": 0, "yes": "Yes. The AI cannot see the difference either.", "no": "Would you go to court with an old draft?"}</script></div>
+<!-- /moving pictures -->
 <p>Imagine a library where official legal books, old draft notes, student summaries, and random photocopies are all placed on the same shelf without labels. A librarian may retrieve something quickly, but speed does not mean trust.</p>
 <p>A production RAG corpus needs labeled shelves. Which documents are official? Which are drafts? Which are retired? Which are restricted? Which are only useful for historical context? Retrieval should not treat all text as equal.</p>
 <div class="diagram-card"><h3>Source trust ladder</h3><pre><code>Approved primary source
@@ -79,6 +82,9 @@
 <section id="synthetic" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 11</span>
 <h2>Why Synthetic Data Is Useful for Public Learning</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You want to show your project to everybody. Which papers do you use?", "options": ["Real papers of the company", "Made-up papers"], "right": 1, "yes": "Yes. Nobody's secrets, and it works just as well.", "no": "Whose names and numbers are in there?"}</script></div>
+<!-- /moving pictures -->
 <p>Public RAG courses cannot safely expose real company policies, customer records, contracts, or incident logs. Synthetic data solves that teaching problem when it is designed carefully.</p>
 <div class="lesson-note"><strong>Important:</strong> synthetic does not mean fake-quality. Good synthetic corpora should have realistic structure, conflicts, policy versions, access labels, edge cases, and retrieval failure opportunities.</div>
 <div class="field-depth"><div><h4>Good synthetic data includes</h4><ul><li>Realistic document families.</li><li>Versioned policies.</li><li>Conflicting or retired sources.</li><li>Access labels and metadata.</li></ul></div><div><h4>Bad synthetic data looks like</h4><ul><li>One clean paragraph per answer.</li><li>No ambiguity.</li><li>No stale sources.</li><li>No permission boundaries.</li></ul></div><div><h4>Learning value</h4><p>It lets learners debug realistic RAG behavior without violating privacy, compliance, or customer trust.</p></div></div>
@@ -87,6 +93,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Which paper may come in?", "stops": [{"art": "page", "name": "A paper", "col": 0, "lane": 0}, {"art": "question", "name": "Who owns it?", "col": 1, "lane": 0}, {"art": "clock", "name": "Is it still valid?", "col": 2, "lane": 0}, {"art": "yes", "name": "Into the library", "col": 3, "lane": 0}, {"art": "no", "name": "Stays outside", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [1, 4], [2, 4]], "steps": [{"at": 0, "card": "Holiday rules 2026", "say": "A paper wants to come in."}, {"at": 1, "card": "Holiday rules 2026", "say": "Who is responsible for it? The HR team. Good."}, {"at": 2, "card": "Holiday rules 2026", "say": "Is it still valid? Yes, from this year."}, {"at": 3, "card": "Holiday rules 2026", "say": "Now the AI may read it."}, {"at": null, "card": "", "say": "An old draft without an owner stays outside. The AI cannot quote what it never got.", "lit": [1, 2, 4]}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/source-documents.svg" alt="Source document governance diagram showing formats, trust checks, metadata, and ingestion readiness"><figcaption>Source documents pass through trust and governance checks before entering the ingestion pipeline.</figcaption></figure>
 <div class="diagram-card"><h3>Text diagram</h3><pre><code>Raw source
   -> format detection
@@ -117,6 +126,18 @@
 
 <section id="summary" class="subtopic"><span class="subtopic-label">Sub-topic 11 of 11</span><div class="points-to-remember"><h2>Points To Remember</h2><ul><li>Source documents are the knowledge supply chain for RAG.</li><li>Format affects parsing, metadata, and retrieval reliability.</li><li>Structured and unstructured sources need different controls.</li><li>Domain corpora need approval, access, freshness, and ownership rules.</li><li>Synthetic data is valuable when it preserves realistic production complexity.</li></ul></div></section>
 <p>Next, test source-format judgment in the quiz, then build a source registry in the exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1803.09010">Datasheets for Datasets</a> <span>Gebru and others, 2018</span><br>Which questions a collection of papers should answer about itself.</li>
+    <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a> <span>NIST, the US standards institute</span><br>Why the origin of data is a question of risk.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-04-rag-execution-pipelines/project/index.html">&larr; Chapter 4 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 <footer class="site-footer"><div class="page"><span>RAG for Everyone — free, visual, engineering-first GenAI learning.</span></div></footer>

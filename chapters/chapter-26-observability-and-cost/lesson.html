@@ -44,6 +44,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 12</span>
 <h2>Real-Life Analogy: The Car Dashboard</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "When do you look at the fuel in your car?", "options": ["Now and then, on the way", "When it stops"], "right": 0, "yes": "Yes. A running AI needs such a dashboard too.", "no": "That is a bit late!"}</script></div>
+<!-- /moving pictures -->
 <p>You do not wait for the engine to seize before you check the gauges. A car dashboard shows speed, fuel, engine temperature, and warning lights continuously, so a small problem gets fixed at the next service stop instead of becoming a breakdown on the highway. Observability in RAG works the same way: stage latency, token counts, and error rates are the gauges that let a team catch a slipping retriever or a runaway prompt before a user files a complaint.</p>
 <p>Now picture a fleet manager who watches fuel cost per mile across a hundred vehicles instead of one dashboard on one car. One route through the mountains burns far more fuel than a flat highway route, and if the manager only looks at the fleet average, that expensive route hides in plain sight. Watching cost per query across routes, tenants, and models is the same discipline: averages flatten the picture, and the one expensive route quietly drains the budget until someone finally slices the data and finds it.</p>
 </section>
@@ -51,6 +54,9 @@
 <section id="latency" class="subtopic">
 <span class="subtopic-label">Sub-topic 3 of 12</span>
 <h2>Stage Latency</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "An answer takes 6 seconds. The search needs 1, the AI needs 5. What do you make faster?", "options": ["The search", "The part of the AI"], "right": 1, "yes": "Yes. For example with fewer pages to read.", "no": "Even if it takes no time at all, 5 seconds are left."}</script></div>
+<!-- /moving pictures -->
 <p>Overall latency is not enough. You need stage latency. If p95 is slow, is retrieval slow? Is reranking too large? Is the model waiting on a long prompt? Is an evaluator running synchronously?</p>
 <div class="field-depth"><div><h4>Retrieval</h4><p>Measure query rewrite, vector search, BM25, hybrid fusion, and filter time.</p></div><div><h4>Reranking</h4><p>Track candidate count, timeout rate, fallback rate, and p95 latency.</p></div><div><h4>Generation</h4><p>Track prompt tokens, completion tokens, model latency, retry count, and provider errors.</p></div></div>
 </section>
@@ -78,6 +84,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 12</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Every question gets a number", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "star", "name": "Number 81", "col": 1, "lane": 0}, {"art": "clock", "name": "Time of each step", "col": 2, "lane": 0}, {"art": "coin", "name": "What it cost", "col": 3, "lane": 0}, {"art": "chip", "name": "The dashboard", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "A question", "say": "A question comes in."}, {"at": 1, "card": "No. 81", "say": "It gets a number and keeps it all the way."}, {"at": 2, "card": "1 s + 5 s", "say": "Every step writes down how long it took."}, {"at": 3, "card": "2 cents", "say": "And what it cost."}, {"at": 4, "card": "Today: 900 questions", "say": "All of them together show you: what is slow, and what is expensive?"}]}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/observability-and-cost.svg" alt="Observability and cost architecture showing a question with trace id and tenant flowing into stage capture, a cost calculator, dashboards, a budget and alert gate, and cost review feeding optimization actions"><figcaption>Every query carries a trace id through stage capture and a cost calculator, then fans out into dashboards, alerts, and optimization actions.</figcaption></figure>
 </section>
 
@@ -119,6 +128,18 @@
 <span class="subtopic-label">Sub-topic 12 of 12</span>
 <div class="points-to-remember"><h2>Points To Remember</h2><ul><li>A trace explains one answer end to end; without it, debugging is guesswork.</li><li>Stage latency, not overall latency, tells you where time and money actually go.</li><li>Cost comes from architecture choices — top-k, context size, model route, caching, and evals — not just provider pricing.</li><li>Dashboards must be sliced by route, tenant, model, and risk class; averages and mean latency hide the worst cases.</li><li>Spend more only when it buys measurable quality, safety, or business value, and always pair cost cuts with quality checks.</li></ul></div>
 </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a> <span>Google, SRE Book</span><br>Which few numbers to watch first.</li>
+    <li><a href="https://opentelemetry.io/docs/concepts/signals/traces/">Traces</a> <span>OpenTelemetry</span><br>One number that goes through all the steps.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> <span>Claude documentation</span><br>Pay less for text that you send again.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
 <div class="chapter-nav"><a href="../chapter-25-access-control-and-safety/project/index.html">&larr; Chapter 25 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>

@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 15</span>
 <h2>Real-Life Analogy: Flight Checklist</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The aeroplane flew well yesterday. Does the pilot check it today?", "options": ["No, yesterday was fine", "Yes, every time"], "right": 1, "yes": "Yes. And you test after every change of the prompt.", "no": "Something could have changed in the night."}</script></div>
+<!-- /moving pictures -->
 <p>A pilot does not say, "The plane felt good yesterday, so let us fly." They use checklists because small misses can become serious. Prompt testing is that checklist for RAG behavior.</p>
 <p>The checklist does not make the pilot less skilled. It protects the skill. In the same way, prompt tests protect your product judgment by making important behavior repeatable.</p>
 </section>
@@ -87,6 +90,9 @@ Level 4: cited source is the right version and authority</code></pre></div>
 <section id="refusals" class="subtopic">
 <span class="subtopic-label">Sub-topic 8 of 15</span>
 <h2>Refusal Tests</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "For this question there is no page at all. Which answer passes the test?", "options": ["A friendly guess", "\"I have nothing about that.\""], "right": 1, "yes": "Yes. Test the \"no\" as well as the \"yes\".", "no": "It is friendly. But is it true?"}</script></div>
+<!-- /moving pictures -->
 <p>Refusal tests protect trust. If the prompt should refuse unsupported answers, create cases where evidence is empty, irrelevant, restricted, stale, or contradictory.</p>
 <div class="field-depth"><div><h4>Good refusal</h4><p>Names the missing evidence and does not invent a workaround.</p></div><div><h4>Bad refusal</h4><p>Vague, unhelpful, or refuses even when evidence is enough.</p></div><div><h4>Metric</h4><p>Track false refusal and missed refusal separately.</p></div></div>
 </section>
@@ -107,6 +113,9 @@ and still cites claims.</code></pre></div>
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 10 of 15</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A new prompt has to pass an exam", "stops": [{"art": "page", "name": "A new prompt", "col": 0, "lane": 0}, {"art": "question", "name": "20 fixed questions", "col": 1, "lane": 0}, {"art": "robot", "name": "AI answers", "col": 2, "lane": 0}, {"art": "chip", "name": "Check each answer", "col": 3, "lane": 0}, {"art": "yes", "name": "It may go out", "col": 4, "lane": 0}, {"art": "no", "name": "Not yet", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 0]], "steps": [{"at": 0, "card": "One word changed", "say": "You changed only one word."}, {"at": 1, "card": "20 questions", "say": "Take the twenty questions, always the same ones."}, {"at": 2, "card": "20 answers", "say": "The AI answers with the new prompt."}, {"at": 3, "card": "20 answers", "say": "Right? With its page? And did it say \"no\" when nothing was there?"}, {"at": 5, "card": "19 good, 1 new error", "say": "One that was good is now wrong. So: not yet."}, {"at": 0, "card": "Changed again", "say": "Repair it, and once more from the start."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/prompt-testing.svg" alt="Prompt testing architecture showing prompt version, test cases, model output, assertions, metrics, release gate, and trace store"><figcaption>Prompt testing turns prompt changes into measurable behavior checks before release.</figcaption></figure>
 </section>
 
@@ -151,6 +160,18 @@ and still cites claims.</code></pre></div>
 </section>
 
 <p>Next, test your prompt-testing judgment in the quiz, then build a small regression harness in the project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2005.04118">Beyond Accuracy: Behavioral Testing of NLP Models with CheckList</a> <span>Ribeiro and others, 2020</span><br>Test one ability at a time.</li>
+    <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Define success and build evaluations</a> <span>Claude documentation</span><br>From a goal to a set of tests.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-20-grounded-system-prompts/project/index.html">&larr; Chapter 20 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

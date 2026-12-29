@@ -1,0 +1,133 @@
+{
+ "page": "chapters/chapter-25-access-control-and-safety/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "Everybody in the building has a badge. Does every badge open every door?",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "right": 1,
+     "yes": "Yes. And the search has to check the badge as well.",
+     "no": "The room with the salaries too?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Two checks, and a diary",
+     "stops": [
+      {
+       "art": "person",
+       "name": "Ravi asks",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Who is Ravi?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Only his shelves",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "A second look",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "The AI",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "page",
+       "name": "The diary",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Next year's plans?",
+       "say": "Ravi asks about next year."
+      },
+      {
+       "at": 1,
+       "card": "Sales, India",
+       "say": "Who is he? Sales team, India."
+      },
+      {
+       "at": 2,
+       "card": "Sales, India",
+       "say": "The search looks only on shelves that are open for sales."
+      },
+      {
+       "at": 3,
+       "card": "4 pages",
+       "say": "Before the AI sees them, we look once more."
+      },
+      {
+       "at": 4,
+       "card": "3 pages",
+       "say": "One page was secret. It is taken out, and the AI never gets it."
+      },
+      {
+       "at": 5,
+       "card": "Ravi, 3 pages, 9:42",
+       "say": "And the diary says who saw what."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "context": [
+   {
+    "pick": {
+     "q": "May the AI get a secret page, if it promises to say nothing about it?",
+     "options": [
+      "Yes, it promised",
+      "No, never"
+     ],
+     "right": 1,
+     "yes": "Yes. What it does not have, it cannot tell.",
+     "no": "A clever question, and the promise is gone."
+    }
+   }
+  ]
+ }
+}

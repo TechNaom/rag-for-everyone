@@ -1,0 +1,137 @@
+{
+ "page": "chapters/chapter-21-prompt-testing/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "The aeroplane flew well yesterday. Does the pilot check it today?",
+     "options": [
+      "No, yesterday was fine",
+      "Yes, every time"
+     ],
+     "right": 1,
+     "yes": "Yes. And you test after every change of the prompt.",
+     "no": "Something could have changed in the night."
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "A new prompt has to pass an exam",
+     "stops": [
+      {
+       "art": "page",
+       "name": "A new prompt",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "20 fixed questions",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "AI answers",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "chip",
+       "name": "Check each answer",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "It may go out",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Not yet",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "One word changed",
+       "say": "You changed only one word."
+      },
+      {
+       "at": 1,
+       "card": "20 questions",
+       "say": "Take the twenty questions, always the same ones."
+      },
+      {
+       "at": 2,
+       "card": "20 answers",
+       "say": "The AI answers with the new prompt."
+      },
+      {
+       "at": 3,
+       "card": "20 answers",
+       "say": "Right? With its page? And did it say \"no\" when nothing was there?"
+      },
+      {
+       "at": 5,
+       "card": "19 good, 1 new error",
+       "say": "One that was good is now wrong. So: not yet."
+      },
+      {
+       "at": 0,
+       "card": "Changed again",
+       "say": "Repair it, and once more from the start."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "refusals": [
+   {
+    "pick": {
+     "q": "For this question there is no page at all. Which answer passes the test?",
+     "options": [
+      "A friendly guess",
+      "\"I have nothing about that.\""
+     ],
+     "right": 1,
+     "yes": "Yes. Test the \"no\" as well as the \"yes\".",
+     "no": "It is friendly. But is it true?"
+    }
+   }
+  ]
+ }
+}

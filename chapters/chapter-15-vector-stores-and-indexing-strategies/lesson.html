@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 14</span>
 <h2>Real-Life Analogy: A Warehouse With Labels</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A warehouse with ten thousand boxes and no labels. You need one box. How long does it take?", "options": ["Very long", "No problem"], "right": 0, "yes": "Yes. The store for a RAG needs labels too.", "no": "Which box do you open first?"}</script></div>
+<!-- /moving pictures -->
 <p>A warehouse is only useful if items are stored with labels, locations, categories, batch numbers, and expiry dates. If everything is thrown into one pile, you technically have storage, but you do not have operations.</p>
 <p>A vector store works the same way. The vector is the item location in meaning space. Metadata is the label. The collection is the warehouse section. The index is the route map. The release version is the batch record.</p>
 <div class="quick-recap"><span class="label">Mental picture</span><ul><li>Collection: warehouse section.</li><li>Vector: searchable location.</li><li>Metadata: labels and rules.</li><li>Index version: batch release.</li></ul></div>
@@ -73,6 +76,9 @@
 <section id="indexes" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 14</span>
 <h2>Index Strategies</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "How to search quickly in a big store", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "map", "name": "The whole store", "col": 1, "lane": 0}, {"art": "house", "name": "The right corner", "col": 2, "lane": 0}, {"art": "page", "name": "The nearest pieces", "col": 3, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3]], "steps": [{"at": 0, "card": "Free days?", "say": "A million pieces are in the store. Must we look at all?"}, {"at": 1, "card": "Free days?", "say": "With a small store: yes, look at every one. That is exact."}, {"at": 2, "card": "Free days?", "say": "With a big one we first go to the right corner."}, {"at": 3, "card": "5 pieces", "say": "And look only there. Very fast. But once in a while we miss one."}, {"at": null, "card": "", "say": "So you choose: a little faster, or a little more exact.", "lit": [2, 3]}]}</script></figure>
+<!-- /moving pictures -->
 <p>Vector indexes trade recall, speed, memory, and complexity. The names differ by database, but the production questions are similar.</p>
 <div class="field-depth"><div><h4>Flat search</h4><p>Compares query vector against every vector. Simple and accurate, but slow at large scale.</p></div><div><h4>Approximate search</h4><p>Uses structures such as HNSW or IVF-style approaches to search faster with possible recall trade-offs.</p></div><div><h4>Hybrid index</h4><p>Combines dense vector search with sparse keyword search, filters, or reranking.</p></div></div>
 <div class="case-study-card"><span class="decision-label">Production trade-off</span><h3>Fast is not enough</h3><p>A low-latency approximate index that misses critical policy chunks is not better than a slower index that answers correctly. Measure recall and latency together.</p></div>
@@ -116,6 +122,9 @@
 <section id="release" class="subtopic">
 <span class="subtopic-label">Sub-topic 9 of 14</span>
 <h2>Release Strategies</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You build a new store. When do you throw the old one away?", "options": ["Before you start", "When the new one has proved itself"], "right": 1, "yes": "Yes. Until then you can always go back.", "no": "And if the new one is broken?"}</script></div>
+<!-- /moving pictures -->
 <div class="production-depth-grid"><div class="depth-panel"><span>In-place</span><h3>Update current index</h3><p>Simple, but risky if rebuild goes wrong or partial updates leak into production.</p></div><div class="depth-panel"><span>Blue-green</span><h3>Build new index beside old</h3><p>Run evals on green, then switch traffic when ready. Safer for major changes.</p></div><div class="depth-panel"><span>Shadow</span><h3>Compare without serving</h3><p>Run the new index against real queries and compare results before rollout.</p></div><div class="depth-panel"><span>Canary</span><h3>Gradual traffic shift</h3><p>Expose a small percentage of traffic and monitor failures before full release.</p></div></div>
 </section>
 
@@ -159,6 +168,19 @@
 </section>
 
 <p>Next, test vector-store judgment in the quiz, then build an index release planner in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/1603.09320">Approximate nearest neighbor search with HNSW graphs</a> <span>Malkov and Yashunin, 2016</span><br>How a fast search finds near neighbours.</li>
+    <li><a href="https://arxiv.org/abs/2401.08281">The Faiss library</a> <span>Douze and others, 2024</span><br>How a big store is built.</li>
+    <li><a href="https://docs.trychroma.com/docs/overview/introduction">Chroma documentation</a> <span>Chroma</span><br>The guide of one store.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-14-neural-embeddings/project/index.html">&larr; Chapter 14 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

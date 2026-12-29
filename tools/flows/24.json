@@ -1,0 +1,156 @@
+{
+ "page": "chapters/chapter-24-failure-analysis/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "A plane lands hard. What do you do first?",
+     "options": [
+      "Tell the pilot to be careful",
+      "Look at what the plane recorded"
+     ],
+     "right": 1,
+     "yes": "Yes. First find out, then repair.",
+     "no": "And if it was not the pilot?"
+    }
+   }
+  ],
+  "priority": [
+   {
+    "flow": {
+     "title": "Where did it go wrong? Look in this order",
+     "stops": [
+      {
+       "art": "no",
+       "name": "A wrong answer",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Is the page there?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "photo",
+       "name": "Read well?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "Found by search?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "High enough?",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "robot",
+       "name": "Then the AI",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "bulb",
+       "name": "The reason",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Wrong price",
+       "say": "The price in the answer is wrong. Do not touch the AI yet."
+      },
+      {
+       "at": 1,
+       "card": "Price list",
+       "say": "Is the price list there at all? Yes."
+      },
+      {
+       "at": 2,
+       "card": "Price list",
+       "say": "Did the computer read it well? Hmm, the table is broken!"
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "There is the reason. A new prompt would never have helped.",
+       "lit": [
+        2
+       ]
+      },
+      {
+       "at": 3,
+       "card": "Another case",
+       "say": "If the page is fine: did the search find it?"
+      },
+      {
+       "at": 4,
+       "card": "Another case",
+       "say": "Was it near the top?"
+      },
+      {
+       "at": 5,
+       "card": "Another case",
+       "say": "Only at the end do you look at the AI."
+      },
+      {
+       "at": 6,
+       "card": "The reason",
+       "say": "Always from the first step to the last."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "replay": [
+   {
+    "pick": {
+     "q": "You repaired a mistake. How do you make sure that it stays away?",
+     "options": [
+      "Make a test out of it",
+      "Remember it"
+     ],
+     "right": 0,
+     "yes": "Yes. The test asks again after every change.",
+     "no": "In half a year too?"
+    }
+   }
+  ]
+ }
+}

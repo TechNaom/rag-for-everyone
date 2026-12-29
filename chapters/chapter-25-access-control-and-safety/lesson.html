@@ -19,6 +19,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 13</span>
 <h2>Real-Life Analogy: The Keycard Building</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Everybody in the building has a badge. Does every badge open every door?", "options": ["Yes", "No"], "right": 1, "yes": "Yes. And the search has to check the badge as well.", "no": "The room with the salaries too?"}</script></div>
+<!-- /moving pictures -->
 <p>Think of a large office building with a badge reader at every floor and every door. Everyone who works there has a badge, but not every badge opens every room. A finance analyst's badge opens the finance floor and the general kitchen, but it does nothing at the executive boardroom or the server room. Crucially, the check happens at the door, before you ever step inside — not after you've already wandered around and someone asks you to leave.</p>
 <p>A RAG system needs the same discipline. "Being logged in" is like having a badge at all: it proves who you are, not what you can see. The pre-retrieval filter is the door reader that decides which rooms even show up on your directory. The post-retrieval check is the guard who double-checks your badge once you're standing in the doorway, in case your access changed since you walked in. And the audit log is the building's badge-swipe history — the record that lets security reconstruct, months later, exactly who opened which door and when.</p>
 </section>
@@ -51,6 +54,9 @@
 <section id="context" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 13</span>
 <h2>Context Safety</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "May the AI get a secret page, if it promises to say nothing about it?", "options": ["Yes, it promised", "No, never"], "right": 1, "yes": "Yes. What it does not have, it cannot tell.", "no": "A clever question, and the promise is gone."}</script></div>
+<!-- /moving pictures -->
 <p>The context pack should include only allowed evidence, cite only allowed sources, and report denied chunks in an internal audit field, not in the user answer.</p>
 </section>
 
@@ -69,6 +75,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 9 of 13</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Two checks, and a diary", "stops": [{"art": "person", "name": "Ravi asks", "col": 0, "lane": 0}, {"art": "star", "name": "Who is Ravi?", "col": 1, "lane": 0}, {"art": "book", "name": "Only his shelves", "col": 2, "lane": 0}, {"art": "lock", "name": "A second look", "col": 3, "lane": 0}, {"art": "robot", "name": "The AI", "col": 3, "lane": 1}, {"art": "page", "name": "The diary", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "Next year's plans?", "say": "Ravi asks about next year."}, {"at": 1, "card": "Sales, India", "say": "Who is he? Sales team, India."}, {"at": 2, "card": "Sales, India", "say": "The search looks only on shelves that are open for sales."}, {"at": 3, "card": "4 pages", "say": "Before the AI sees them, we look once more."}, {"at": 4, "card": "3 pages", "say": "One page was secret. It is taken out, and the AI never gets it."}, {"at": 5, "card": "Ravi, 3 pages, 9:42", "say": "And the diary says who saw what."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/access-control-and-safety.svg" alt="Access control architecture showing user claims flowing through a policy resolver, pre-retrieval filter, candidate retrieval, post-retrieval check, context pack, and audit log"><figcaption>Every request is resolved to claims, filtered before and after retrieval, packed into allowed-only context, and recorded in an audit log.</figcaption></figure>
 </section>
 
@@ -103,6 +112,18 @@
 <h2>Project Roadmap</h2>
 <p>Build an access-aware RAG gateway. It should resolve user claims, filter chunks, create an audit record, prevent restricted context from entering the prompt, and provide safety metrics like denied-chunk count and access-policy version.</p>
 </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">Authorization Cheat Sheet</a> <span>OWASP</span><br>How to decide who may see what.</li>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">LLM Prompt Injection Prevention Cheat Sheet</a> <span>OWASP</span><br>Defence against hidden orders.</li>
+    <li><a href="https://arxiv.org/abs/2302.12173">Not what you&#x27;ve signed up for: Indirect Prompt Injection</a> <span>Greshake and others, 2023</span><br>How such an attack works.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
 <div class="chapter-nav"><a href="../chapter-24-failure-analysis/project/index.html">&larr; Chapter 24 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div></main><footer class="site-footer"><div class="page"><span>RAG for Everyone — free, visual, engineering-first GenAI learning.</span></div></footer><script src="../../assets/iso.js"></script>
 <script src="../../assets/flow.js"></script>

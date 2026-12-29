@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-10-semantic-and-hierarchical-chunking/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "Somebody shows you one sentence of a rule. What else do you want to see?",
+     "options": [
+      "The part of the book around it",
+      "The price of the book"
+     ],
+     "right": 0,
+     "yes": "Yes. The small piece finds it, the big one explains it.",
+     "no": "That will not help you to understand the rule."
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Find small, read big",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "A small piece",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Its whole chapter",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "AI reads both",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Can I work abroad?",
+       "say": "Somebody asks a short question."
+      },
+      {
+       "at": 1,
+       "card": "\"Up to 20 days\"",
+       "say": "A small piece fits best: \"Up to 20 days\"."
+      },
+      {
+       "at": 2,
+       "card": "The whole chapter",
+       "say": "But is that all? The piece knows its chapter, so we take that too."
+      },
+      {
+       "at": 3,
+       "card": "The whole chapter",
+       "say": "There it is: \"Only if your manager agrees.\""
+      },
+      {
+       "at": 4,
+       "card": "20 days, ask first",
+       "say": "Without the chapter this would be missing."
+      }
+     ]
+    }
+   }
+  ],
+  "simple-enough": [
+   {
+    "pick": {
+     "q": "You have 50 short questions, each with its answer. How do you cut?",
+     "options": [
+      "One question with its answer is one piece",
+      "With the cleverest method"
+     ],
+     "right": 0,
+     "yes": "Yes. Simple is enough here.",
+     "no": "It costs more. What would it do better here?"
+    }
+   }
+  ]
+ }
+}

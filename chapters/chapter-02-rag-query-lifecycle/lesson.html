@@ -153,6 +153,9 @@
   <section id="analogy" class="subtopic">
     <span class="subtopic-label">Sub-topic 2 of 10</span>
     <h2>Real-Life Analogy: A Receptionist Routing a Request</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You ask at a reception desk. What does a good receptionist do first?", "options": ["Answers from memory", "Finds out what you really need"], "right": 1, "yes": "Yes. And then looks in the right place.", "no": "That is quick. But is it still true today?"}</script></div>
+<!-- /moving pictures -->
     <p>
       Imagine walking into a large company and asking, "Can I access customer
       logs during an incident?" A good receptionist does not answer from memory.
@@ -267,6 +270,9 @@ Online query pipeline
   <section id="architecture" class="subtopic">
     <span class="subtopic-label">Sub-topic 4 of 10</span>
     <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "One question on its way", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "lock", "name": "May they see it?", "col": 1, "lane": 0}, {"art": "book", "name": "Search", "col": 2, "lane": 0}, {"art": "page", "name": "Best pages", "col": 3, "lane": 0}, {"art": "robot", "name": "AI writes", "col": 3, "lane": 1}, {"art": "yes", "name": "Check", "col": 2, "lane": 1}, {"art": "cup", "name": "Answer", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]], "steps": [{"at": 0, "card": "May I see the logs?", "say": "Somebody asks something."}, {"at": 1, "card": "May I see the logs?", "say": "First: what may this person see?"}, {"at": 2, "card": "May I see the logs?", "say": "Then the search looks only there."}, {"at": 3, "card": "3 good pages", "say": "The best pages go to the top."}, {"at": 4, "card": "3 good pages", "say": "The AI writes, with the pages in front of it."}, {"at": 5, "card": "A draft", "say": "Is every sentence really on the pages?"}, {"at": 6, "card": "The answer", "say": "Only now the person gets it."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <figure class="diagram-figure">
       <img src="diagrams/lifecycle.svg" alt="RAG query lifecycle diagram showing user question, query router, retrieval, reranking, prompt, answer, citations, and evaluation loop.">
       <figcaption>
@@ -291,6 +297,9 @@ Online query pipeline
   <section id="execution" class="subtopic">
     <span class="subtopic-label">Sub-topic 5 of 10</span>
     <h2>Execution Pipeline: What Actually Runs</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The answer was wrong. Where do you look first?", "options": ["Always at the AI", "At every step, one by one"], "right": 1, "yes": "Yes. Perhaps the search brought the wrong page.", "no": "The AI spoke last. But who gave it the pages?"}</script></div>
+<!-- /moving pictures -->
     <p>
       In a production application, the lifecycle becomes an execution pipeline.
       That means every step has an owner, input, output, failure mode, and
@@ -495,6 +504,17 @@ Online query pipeline
     Next, test the lifecycle vocabulary and production decisions in the quiz.
     After that, you will map real scenarios through the full flow.
   </p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2312.10997">Retrieval-Augmented Generation for LLMs: A Survey</a> <span>Gao and others, 2023</span><br>All the steps of RAG, with their names.</li>
+    <li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> <span>Lewis and others, 2020</span><br>The original two parts: search and write.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../chapter-01-why-rag-exists/project/index.html">&larr; Chapter 1 Project</a>

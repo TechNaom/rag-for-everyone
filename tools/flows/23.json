@@ -1,0 +1,133 @@
+{
+ "page": "chapters/chapter-23-answer-quality-metrics/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "A lawyer speaks very well, but has no proof. What does the judge say?",
+     "options": [
+      "Show me the proof",
+      "You win"
+     ],
+     "right": 0,
+     "yes": "Yes. An answer needs proof too.",
+     "no": "Is it true because it sounds good?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Four questions to every answer",
+     "stops": [
+      {
+       "art": "page",
+       "name": "The answer",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Is it on the page?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "Does it help?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Is the page right?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "Was \"no\" better?",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "chip",
+       "name": "Its points",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "\"The manager signs\"",
+       "say": "The AI says: \"The manager signs.\""
+      },
+      {
+       "at": 1,
+       "card": "\"The manager signs\"",
+       "say": "Look at the page. It says: \"The director signs.\" So this is wrong!"
+      },
+      {
+       "at": 2,
+       "card": "\"The manager signs\"",
+       "say": "Did it answer the question that was asked? Yes."
+      },
+      {
+       "at": 3,
+       "card": "Page 5",
+       "say": "Does page 5 really say that? No."
+      },
+      {
+       "at": 4,
+       "card": "Page 5",
+       "say": "Should it have said: I do not know?"
+      },
+      {
+       "at": 5,
+       "card": "1 of 4",
+       "say": "Only one point out of four, and it sounded so good."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "citations": [
+   {
+    "pick": {
+     "q": "The answer names a page. Is it proved now?",
+     "options": [
+      "Yes, there is a page",
+      "Only if the page really says it"
+     ],
+     "right": 1,
+     "yes": "Yes. Open the page and look.",
+     "no": "Did you look at the page?"
+    }
+   }
+  ]
+ }
+}

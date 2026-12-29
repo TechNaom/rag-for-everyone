@@ -1,0 +1,127 @@
+{
+ "page": "chapters/chapter-05-source-documents/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "Law books, old drafts and copies lie on one shelf without labels. What happens?",
+     "options": [
+      "You may take a wrong one",
+      "Nothing, all are books"
+     ],
+     "right": 0,
+     "yes": "Yes. The AI cannot see the difference either.",
+     "no": "Would you go to court with an old draft?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Which paper may come in?",
+     "stops": [
+      {
+       "art": "page",
+       "name": "A paper",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Who owns it?",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "Is it still valid?",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Into the library",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Stays outside",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Holiday rules 2026",
+       "say": "A paper wants to come in."
+      },
+      {
+       "at": 1,
+       "card": "Holiday rules 2026",
+       "say": "Who is responsible for it? The HR team. Good."
+      },
+      {
+       "at": 2,
+       "card": "Holiday rules 2026",
+       "say": "Is it still valid? Yes, from this year."
+      },
+      {
+       "at": 3,
+       "card": "Holiday rules 2026",
+       "say": "Now the AI may read it."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "An old draft without an owner stays outside. The AI cannot quote what it never got.",
+       "lit": [
+        1,
+        2,
+        4
+       ]
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "synthetic": [
+   {
+    "pick": {
+     "q": "You want to show your project to everybody. Which papers do you use?",
+     "options": [
+      "Real papers of the company",
+      "Made-up papers"
+     ],
+     "right": 1,
+     "yes": "Yes. Nobody's secrets, and it works just as well.",
+     "no": "Whose names and numbers are in there?"
+    }
+   }
+  ]
+ }
+}

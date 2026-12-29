@@ -1,0 +1,157 @@
+{
+ "page": "chapters/chapter-28-end-to-end-production-rag-capstone/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "How does a cook show that they can cook?",
+     "options": [
+      "With a list of recipes",
+      "With a real dinner for real guests"
+     ],
+     "right": 1,
+     "yes": "Yes. That is your last project.",
+     "no": "The list is nice. But who has eaten?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Your whole system in one picture",
+     "stops": [
+      {
+       "art": "book",
+       "name": "Good papers",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Cut and label",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "The store",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "Who may see it?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Answer + page",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "chip",
+       "name": "Tests",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "heart",
+       "name": "Users tell you",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Your papers",
+       "say": "Choose papers that somebody really needs."
+      },
+      {
+       "at": 1,
+       "card": "Pieces + labels",
+       "say": "Cut them and label them."
+      },
+      {
+       "at": 2,
+       "card": "Pieces + labels",
+       "say": "Into the store."
+      },
+      {
+       "at": 3,
+       "card": "A question",
+       "say": "A question comes. Who asks?"
+      },
+      {
+       "at": 4,
+       "card": "The answer",
+       "say": "The AI answers, with the page."
+      },
+      {
+       "at": 5,
+       "card": "10 tests",
+       "say": "Your ten tests tell you if it is good."
+      },
+      {
+       "at": 6,
+       "card": "A thumb down",
+       "say": "And the users tell you what is still missing."
+      },
+      {
+       "at": 1,
+       "card": "Better pieces",
+       "say": "With that you make it better. Again and again."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "evals": [
+   {
+    "pick": {
+     "q": "Ten very good tests, or a hundred quick ones. What do you show?",
+     "options": [
+      "Ten very good ones",
+      "A hundred quick ones"
+     ],
+     "right": 0,
+     "yes": "Yes. Common, strange, old and impossible questions.",
+     "no": "A big number! But what do they really test?"
+    }
+   }
+  ]
+ }
+}

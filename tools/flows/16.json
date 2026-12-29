@@ -1,0 +1,134 @@
+{
+ "page": "chapters/chapter-16-retrieval-strategies-and-top-k/lesson.html",
+ "after": {
+  "topk": [
+   {
+    "pick": {
+     "q": "How many pages do you give the AI?",
+     "options": [
+      "Only 1",
+      "50, to be safe",
+      "Enough, for example 5"
+     ],
+     "right": 2,
+     "yes": "Yes. Too few and something is missing, too many and it gets lost.",
+     "no": "Would you read that much for one answer? Or is one page really enough?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "From a question to the best pages",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "bulb",
+       "name": "Ask it better",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "What is allowed",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Search",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Doubles out",
+       "col": 3,
+       "lane": 1
+      },
+      {
+       "art": "page",
+       "name": "The best 5",
+       "col": 2,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "can i wfh abroad",
+       "say": "Somebody types quickly: \"can i wfh abroad\"."
+      },
+      {
+       "at": 1,
+       "card": "Work from abroad",
+       "say": "The machine writes it out: working from home in another country."
+      },
+      {
+       "at": 2,
+       "card": "Work from abroad",
+       "say": "It takes only the pages that this person may see."
+      },
+      {
+       "at": 3,
+       "card": "20 pages",
+       "say": "The search brings twenty."
+      },
+      {
+       "at": 4,
+       "card": "12 pages",
+       "say": "Some say the same twice. One of each is enough."
+      },
+      {
+       "at": 5,
+       "card": "5 pages",
+       "say": "The best five go to the AI."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "scores": [
+   {
+    "pick": {
+     "q": "One search says 0.8, another search says 0.6. Is the first page better?",
+     "options": [
+      "Yes, 0.8 is more",
+      "You cannot compare them"
+     ],
+     "right": 1,
+     "yes": "Yes. It is like 30 degrees in Celsius and in Fahrenheit.",
+     "no": "More, yes. But do both count in the same way?"
+    }
+   }
+  ]
+ }
+}

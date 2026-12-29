@@ -38,6 +38,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 15</span>
 <h2>Real-Life Analogy: Search Party</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A search party finds the lost key. But only after looking at 90 wrong places. Was it a good search?", "options": ["Found, but slow", "Perfect"], "right": 0, "yes": "Yes. \"Found?\" and \"how early?\" are two questions.", "no": "Think of the 90 places before."}</script></div>
+<!-- /moving pictures -->
 <p>Think of retrieval as a search party looking for a critical file in a warehouse. Recall asks, "Did they find the file at all?" MRR asks, "How quickly did they find it?" Precision asks, "How much irrelevant material did they bring back?" nDCG asks, "Did the best and most authoritative evidence appear before weaker evidence?"</p>
 <p>This analogy matters because production RAG has the same problem. If the right file is found at position 40, the search party technically found it, but the person answering the question may only inspect the first 5 files. Rank and cutoff matter.</p>
 <div class="mentor-note"><strong>Mentor note:</strong> when a RAG answer fails, first ask: "Was the answerable evidence in the final context?" If no, look at retrieval metrics before blaming the model.</div>
@@ -67,6 +70,9 @@ slice:
 <section id="recall" class="subtopic">
 <span class="subtopic-label">Sub-topic 4 of 15</span>
 <h2>Recall@K</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Three pages would be right. The search brings two of them. How much did it find?", "options": ["2 of 3", "All of them"], "right": 0, "yes": "Yes. This is called recall.", "no": "Count: how many right pages are there in all?"}</script></div>
+<!-- /moving pictures -->
 <p>Recall@K asks: "Out of all gold evidence items, how many appeared in the top K retrieved results?" It is usually the first metric to build because evidence that is never retrieved cannot be used by the model.</p>
 <div class="diagram-card"><h3>Recall@5 calculation</h3><pre><code>gold chunks: S2, S9
 retrieved top 5: S1, S2, S4, S8, S9
@@ -138,6 +144,9 @@ pdf_tables Recall@10: 0.43   <-- parsing/indexing issue likely</code></pre></div
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 10 of 15</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "How good is your search?", "stops": [{"art": "question", "name": "A test question", "col": 0, "lane": 0}, {"art": "book", "name": "The search", "col": 1, "lane": 0}, {"art": "page", "name": "Its 5 pages", "col": 2, "lane": 0}, {"art": "star", "name": "The right page", "col": 2, "lane": 1}, {"art": "chip", "name": "Compare", "col": 3, "lane": 0}, {"art": "trophy", "name": "A number", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 4], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "Refund after 30 days?", "say": "A question from your test list."}, {"at": 1, "card": "Refund after 30 days?", "say": "The search looks for pages."}, {"at": 2, "card": "5 pages", "say": "It brings five."}, {"at": null, "card": "", "say": "And you wrote down before which page is the right one.", "lit": [3]}, {"at": 4, "card": "Found, on place 2", "say": "Is the right one there? Yes, on place 2."}, {"at": 5, "card": "43 of 50 found", "say": "Do that with fifty questions. Now you have a number."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/retrieval-metrics.svg" alt="Retrieval metrics architecture showing golden query set, retriever, retrieved results, metric calculator, dashboards, failure analysis, and release gate"><figcaption>Retrieval metrics compare retrieved result ids with gold evidence, then feed dashboards, failure analysis, and release gates.</figcaption></figure>
 <div class="diagram-card"><h3>Metric pipeline</h3><pre><code>gold query set
   -> run retriever against candidate index
@@ -191,6 +200,18 @@ pdf_tables Recall@10: 0.43   <-- parsing/indexing issue likely</code></pre></div
 </section>
 
 <p>Next, test your retrieval-metric judgment in the quiz, then build a metric calculator and release gate in the project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">Metrics and scoring</a> <span>scikit-learn</span><br>Precision, recall and ranking measures, with examples.</li>
+    <li><a href="https://arxiv.org/abs/2104.08663">BEIR: a benchmark for searching in many fields</a> <span>Thakur and others, 2021</span><br>The same measures in real use.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-21-prompt-testing/project/index.html">&larr; Chapter 21 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

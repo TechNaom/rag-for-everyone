@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 14</span>
 <h2>Real-Life Analogy: Two Lenses</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You look for \"the red shoes, model X-42\". What do you need?", "options": ["Only the number", "Only the meaning", "Both"], "right": 2, "yes": "Yes. That is hybrid search.", "no": "And the other half of the wish?"}</script></div>
+<!-- /moving pictures -->
 <p>Imagine reading a document with two lenses. One lens sees the overall meaning. The other lens highlights exact words and codes. If you only use the meaning lens, you may miss a specific policy number. If you only use the exact-word lens, you may miss a paraphrase.</p>
 <p>Hybrid search uses both lenses when needed. Query routing decides whether one lens is enough or both should be used.</p>
 <div class="quick-recap"><span class="label">Mental picture</span><ul><li>Dense search: meaning lens.</li><li>Sparse search: exact-term lens.</li><li>Fusion: merge both views.</li><li>Routing: choose the right lens for the question.</li></ul></div>
@@ -73,6 +76,9 @@ fusion:
 <section id="routing" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 14</span>
 <h2>Query Routing</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The question is only \"INV-2041\". Which search do you use?", "options": ["By words", "By meaning"], "right": 0, "yes": "Yes. It is only a number, there is nothing to understand.", "no": "What does INV-2041 mean? Nothing, it is a name."}</script></div>
+<!-- /moving pictures -->
 <p>Query routing decides which retrieval path to use. A router can be rule-based, model-based, or hybrid.</p>
 <div class="field-depth"><div><h4>Rule-based router</h4><p>If query contains error code pattern, use sparse or hybrid. If query is natural language, use dense.</p></div><div><h4>Model-based router</h4><p>Classify intent with a lightweight model or LLM, then choose retrieval path.</p></div><div><h4>Hybrid router</h4><p>Use rules for obvious exact-term cases and a model for nuanced cases.</p></div></div>
 <div class="mentor-note"><strong>Mentor note:</strong> routing is a product behavior. Log the route decision so failures can be debugged.</div>
@@ -88,6 +94,9 @@ fusion:
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 8 of 14</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Two searches, one list", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "map", "name": "Search by meaning", "col": 1, "lane": 0}, {"art": "page", "name": "Search by words", "col": 1, "lane": 1}, {"art": "gear", "name": "One list", "col": 2, "lane": 0}, {"art": "cup", "name": "The best on top", "col": 3, "lane": 0}], "links": [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "ERR-429, what to do?", "say": "The question has a code and a meaning."}, {"at": null, "card": "", "say": "So it goes on two roads at the same time.", "lit": [0, 1, 2]}, {"at": 1, "card": "\"Too many requests\"", "say": "The first search understands the meaning."}, {"at": null, "card": "", "say": "The second one finds the exact code ERR-429.", "lit": [2]}, {"at": 3, "card": "Both lists", "say": "Now we put both lists together. Who is high on both?"}, {"at": 4, "card": "ERR-429: wait a bit", "say": "That page goes to the top."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/hybrid-search-and-query-routing.svg" alt="Hybrid search and query routing architecture showing query classifier, dense search, sparse search, fusion, reranking, filters, and context assembly"><figcaption>Hybrid retrieval routes the query, runs the needed retrievers, fuses results, deduplicates, reranks, and assembles context with citations.</figcaption></figure>
 <div class="diagram-card"><h3>Hybrid trace</h3><pre><code>{
   "query": "AZ-4032-B after key rotation",
@@ -152,6 +161,19 @@ fusion:
 </section>
 
 <p>Next, test hybrid routing judgment in the quiz, then build a query router in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2210.11934">An Analysis of Fusion Functions for Hybrid Retrieval</a> <span>Bruch, Gai and Ingber, 2022</span><br>Ways to make one list out of two, compared.</li>
+    <li><a href="https://arxiv.org/abs/2104.08663">BEIR: a benchmark for searching in many fields</a> <span>Thakur and others, 2021</span><br>Why the search by words is still so strong.</li>
+    <li><a href="https://www.anthropic.com/news/contextual-retrieval">Introducing Contextual Retrieval</a> <span>Anthropic, 2024</span><br>Both searches together, measured.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-16-retrieval-strategies-and-top-k/project/index.html">&larr; Chapter 16 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

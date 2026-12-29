@@ -1,0 +1,136 @@
+{
+ "page": "chapters/chapter-22-retrieval-metrics/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "A search party finds the lost key. But only after looking at 90 wrong places. Was it a good search?",
+     "options": [
+      "Found, but slow",
+      "Perfect"
+     ],
+     "right": 0,
+     "yes": "Yes. \"Found?\" and \"how early?\" are two questions.",
+     "no": "Think of the 90 places before."
+    }
+   }
+  ],
+  "recall": [
+   {
+    "pick": {
+     "q": "Three pages would be right. The search brings two of them. How much did it find?",
+     "options": [
+      "2 of 3",
+      "All of them"
+     ],
+     "right": 0,
+     "yes": "Yes. This is called recall.",
+     "no": "Count: how many right pages are there in all?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "How good is your search?",
+     "stops": [
+      {
+       "art": "question",
+       "name": "A test question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "The search",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Its 5 pages",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "The right page",
+       "col": 2,
+       "lane": 1
+      },
+      {
+       "art": "chip",
+       "name": "Compare",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "trophy",
+       "name": "A number",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Refund after 30 days?",
+       "say": "A question from your test list."
+      },
+      {
+       "at": 1,
+       "card": "Refund after 30 days?",
+       "say": "The search looks for pages."
+      },
+      {
+       "at": 2,
+       "card": "5 pages",
+       "say": "It brings five."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "And you wrote down before which page is the right one.",
+       "lit": [
+        3
+       ]
+      },
+      {
+       "at": 4,
+       "card": "Found, on place 2",
+       "say": "Is the right one there? Yes, on place 2."
+      },
+      {
+       "at": 5,
+       "card": "43 of 50 found",
+       "say": "Do that with fifty questions. Now you have a number."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ]
+ }
+}

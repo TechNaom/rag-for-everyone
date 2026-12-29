@@ -45,6 +45,9 @@
 <section id="tfidf" class="subtopic">
 <span class="subtopic-label">Sub-topic 3 of 14</span>
 <h2>TF-IDF</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The word \"the\" is in every book. Does it help you to find the right one?", "options": ["Yes, it is there so often", "No, it is everywhere"], "right": 1, "yes": "Yes. A rare word tells you more.", "no": "Often, yes. But which book has it, and which not?"}</script></div>
+<!-- /moving pictures -->
 <p>TF-IDF means Term Frequency-Inverse Document Frequency. The phrase sounds heavy, but the intuition is simple.</p>
 <div class="field-depth"><div><h4>Term Frequency</h4><p>How often does a word appear in this document? If "refund" appears often in a refund policy, it matters.</p></div><div><h4>Inverse Document Frequency</h4><p>How rare is the word across the corpus? If every document says "company," it is less useful.</p></div><div><h4>TF-IDF Weight</h4><p>Important locally plus rare globally. That combination makes the word a stronger retrieval signal.</p></div></div>
 <div class="diagram-card"><h3>Simple intuition</h3><pre><code>high term frequency + rare across corpus = strong signal
@@ -63,6 +66,9 @@ low term frequency  + rare across corpus = possible niche signal</code></pre></d
 <section id="workflow" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 14</span>
 <h2>End-to-End Workflow</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "A search without the internet", "stops": [{"art": "book", "name": "Your papers", "col": 0, "lane": 0}, {"art": "chip", "name": "Count the words", "col": 1, "lane": 0}, {"art": "gear", "name": "Press together", "col": 2, "lane": 0}, {"art": "map", "name": "The map", "col": 3, "lane": 0}, {"art": "person", "name": "A question", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [4, 3]], "steps": [{"at": 0, "card": "4 papers", "say": "Everything stays on your own computer."}, {"at": 1, "card": "20,000 numbers", "say": "Which words are rare and important? Count them."}, {"at": 2, "card": "100 numbers", "say": "That is a very long list. Press it together, so that similar words share a place."}, {"at": 3, "card": "100 numbers", "say": "Now every paper has its place on the map."}, {"at": null, "card": "", "say": "The question must go through the same counting and pressing. Or it lands on another map!", "lit": [4, 3]}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <div class="diagram-card"><h3>Local embedding pipeline</h3><pre><code>documents
   -> tokenize and clean
   -> build vocabulary
@@ -88,6 +94,9 @@ query
 <section id="limits" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 14</span>
 <h2>What It Misses</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The page says \"make new passwords\". You ask how to \"renew your secret words\". Does this simple search find it?", "options": ["Surely", "Perhaps not"], "right": 1, "yes": "Yes. It counts words. It does not know that both mean the same.", "no": "Compare the words. How many are equal?"}</script></div>
+<!-- /moving pictures -->
 <p>TF-IDF is not a deep language understanding system. SVD helps, but it does not magically become a modern embedding model.</p>
 <div class="mistake-catalog">
 <article class="mistake-card"><span class="mistake-id">L01</span><h3>Paraphrase gaps</h3><div><strong>Example:</strong> "rotate keys" may not match "regenerate credentials" strongly unless terms overlap or SVD captures the pattern.</div></article>
@@ -167,6 +176,18 @@ query = "api key rotation"
 </section>
 
 <p>Next, test the local retrieval mental model in the quiz, then build a tiny TF-IDF search lab in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://scikit-learn.org/stable/modules/feature_extraction.html">Feature extraction from text</a> <span>scikit-learn</span><br>The counting, with small examples.</li>
+    <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.TruncatedSVD.html">TruncatedSVD</a> <span>scikit-learn</span><br>The pressing together.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-12-what-embeddings-are/project/index.html">&larr; Chapter 12 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

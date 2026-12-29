@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-07-metadata-design/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "What does a passport tell?",
+     "options": [
+      "Your whole life",
+      "A few facts that others can check"
+     ],
+     "right": 1,
+     "yes": "Yes. Every piece of text gets such a passport.",
+     "no": "That would be a thick passport! What does the officer look at?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "A small label does a big job",
+     "stops": [
+      {
+       "art": "page",
+       "name": "A piece of text",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Its label",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "The store",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "lock",
+       "name": "Only fitting labels",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The answer",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "24 free days",
+       "say": "A piece of text. But from when? For whom?"
+      },
+      {
+       "at": 1,
+       "card": "India, 2026, all staff",
+       "say": "It gets a label: country, year, who may read it."
+      },
+      {
+       "at": 2,
+       "card": "India, 2026, all staff",
+       "say": "Text and label go into the store together."
+      },
+      {
+       "at": 3,
+       "card": "India, 2026, all staff",
+       "say": "Ravi in India asks. Only pieces with a fitting label can pass."
+      },
+      {
+       "at": 4,
+       "card": "24 days, India, 2026",
+       "say": "So he gets his own rule, not the one of another country."
+      }
+     ]
+    }
+   }
+  ],
+  "versioning": [
+   {
+    "pick": {
+     "q": "Two pages: the rule from 2024 and the rule from 2026. Which one does the AI take?",
+     "options": [
+      "The label with the date decides",
+      "The one with the nicer text"
+     ],
+     "right": 0,
+     "yes": "Yes. Without a date it cannot know.",
+     "no": "Both sound right. What tells you which one is valid today?"
+    }
+   }
+  ]
+ }
+}

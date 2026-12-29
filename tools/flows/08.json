@@ -1,0 +1,137 @@
+{
+ "page": "chapters/chapter-08-ingestion-and-indexing-pipelines/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "In a factory one part is broken. When should it be found?",
+     "options": [
+      "At the station, before it goes on",
+      "By the customer"
+     ],
+     "right": 0,
+     "yes": "Yes. Each step checks its own work.",
+     "no": "That is the most expensive place to find it."
+    }
+   }
+  ],
+  "pipeline": [
+   {
+    "flow": {
+     "title": "How a new paper gets in",
+     "stops": [
+      {
+       "art": "mail",
+       "name": "A changed paper",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Read and cut",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "Label it",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "All checks good?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "New store goes live",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "clock",
+       "name": "The old one stays",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Holiday rules, new",
+       "say": "One paper has changed."
+      },
+      {
+       "at": 1,
+       "card": "6 pieces",
+       "say": "It is read again and cut into pieces."
+      },
+      {
+       "at": 2,
+       "card": "6 pieces + labels",
+       "say": "Every piece gets its label."
+      },
+      {
+       "at": 3,
+       "card": "6 pieces + labels",
+       "say": "Now the checks. Is everything there?"
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "If something is wrong, the old store stays. The users see no difference.",
+       "lit": [
+        3,
+        5
+       ]
+      },
+      {
+       "at": 4,
+       "card": "New store",
+       "say": "All good: the new store goes live."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "batch": [
+   {
+    "pick": {
+     "q": "One of 10,000 papers changed. What do you do?",
+     "options": [
+      "Only that one again",
+      "All 10,000 again"
+     ],
+     "right": 0,
+     "yes": "Yes. Quick and cheap. Remember to take out its old pieces.",
+     "no": "You can. But how long will it take, for one page?"
+    }
+   }
+  ]
+ }
+}

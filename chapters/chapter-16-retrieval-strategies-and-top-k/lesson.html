@@ -52,6 +52,9 @@
 <section id="topk" class="subtopic">
 <span class="subtopic-label">Sub-topic 4 of 14</span>
 <h2>Top-K</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "How many pages do you give the AI?", "options": ["Only 1", "50, to be safe", "Enough, for example 5"], "right": 2, "yes": "Yes. Too few and something is missing, too many and it gets lost.", "no": "Would you read that much for one answer? Or is one page really enough?"}</script></div>
+<!-- /moving pictures -->
 <p>Top-k is the number of candidates returned from retrieval. A top-k of 3 returns the three highest-ranked chunks. A top-k of 20 returns more candidates but can add noise and cost.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Too low</span><h3>Missed evidence</h3><p>The correct chunk may be rank 6, but top-k 3 never lets it reach the model.</p></div><div class="depth-panel"><span>Too high</span><h3>Context noise</h3><p>Unrelated or duplicate chunks crowd the prompt and confuse answer generation.</p></div><div class="depth-panel"><span>Dynamic</span><h3>Intent-aware k</h3><p>Simple FAQ may need k=3; policy comparison may need k=12 plus reranking.</p></div><div class="depth-panel"><span>Evaluated</span><h3>Metric-driven k</h3><p>Choose k using Recall@k, citation support, latency, and token budget.</p></div></div>
 </section>
@@ -59,6 +62,9 @@
 <section id="scores" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 14</span>
 <h2>Scores and Thresholds</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One search says 0.8, another search says 0.6. Is the first page better?", "options": ["Yes, 0.8 is more", "You cannot compare them"], "right": 1, "yes": "Yes. It is like 30 degrees in Celsius and in Fahrenheit.", "no": "More, yes. But do both count in the same way?"}</script></div>
+<!-- /moving pictures -->
 <p>Scores help rank chunks, but they are not universal confidence values. A score of 0.82 may be strong in one embedding model and weak in another.</p>
 <div class="case-study-card"><span class="decision-label">Production warning</span><h3>Score thresholds need calibration</h3><p>Do not copy a threshold from another project. Build score distributions from your corpus, inspect false positives and false negatives, and tune thresholds with evals.</p></div>
 <div class="diagram-card"><h3>Threshold thinking</h3><pre><code>if top_score < calibrated_min_score:
@@ -103,6 +109,9 @@ merge -> dedupe -> rerank -> context</code></pre></div>
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 9 of 14</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "From a question to the best pages", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "bulb", "name": "Ask it better", "col": 1, "lane": 0}, {"art": "lock", "name": "What is allowed", "col": 2, "lane": 0}, {"art": "book", "name": "Search", "col": 3, "lane": 0}, {"art": "no", "name": "Doubles out", "col": 3, "lane": 1}, {"art": "page", "name": "The best 5", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "can i wfh abroad", "say": "Somebody types quickly: \"can i wfh abroad\"."}, {"at": 1, "card": "Work from abroad", "say": "The machine writes it out: working from home in another country."}, {"at": 2, "card": "Work from abroad", "say": "It takes only the pages that this person may see."}, {"at": 3, "card": "20 pages", "say": "The search brings twenty."}, {"at": 4, "card": "12 pages", "say": "Some say the same twice. One of each is enough."}, {"at": 5, "card": "5 pages", "say": "The best five go to the AI."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/retrieval-strategies-and-top-k.svg" alt="Retrieval architecture showing user query, filters, rewrite, multi-query search, top-k candidates, dedupe, reranking, context assembly, and traces"><figcaption>Production retrieval is a pipeline: understand, filter, search, merge, dedupe, rerank, assemble, and trace.</figcaption></figure>
 <div class="diagram-card"><h3>Retrieval trace</h3><pre><code>{
   "query": "refund after annual renewal",
@@ -155,6 +164,18 @@ merge -> dedupe -> rerank -> context</code></pre></div>
 </section>
 
 <p>Next, test retrieval judgment in the quiz, then build a top-k policy planner in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2004.04906">Dense Passage Retrieval for Open-Domain Question Answering</a> <span>Karpukhin and others, 2020</span><br>Search by meaning, in the well-known paper.</li>
+    <li><a href="https://arxiv.org/abs/2212.10496">Precise Zero-Shot Dense Retrieval (HyDE)</a> <span>Gao and others, 2022</span><br>A trick: first imagine the answer, then search for it.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-15-vector-stores-and-indexing-strategies/project/index.html">&larr; Chapter 15 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

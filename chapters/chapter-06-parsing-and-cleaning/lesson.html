@@ -37,6 +37,9 @@
 <section id="problem" class="subtopic">
 <span class="subtopic-label">Sub-topic 1 of 11</span>
 <h2>Why Parsing and Cleaning Matter</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "From a messy page to clean text", "stops": [{"art": "photo", "name": "A PDF page", "col": 0, "lane": 0}, {"art": "gear", "name": "Read the text", "col": 1, "lane": 0}, {"art": "no", "name": "Take out the noise", "col": 2, "lane": 0}, {"art": "question", "name": "Good enough?", "col": 3, "lane": 0}, {"art": "yes", "name": "Clean text", "col": 4, "lane": 0}, {"art": "person", "name": "A person looks", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [5, 4]], "steps": [{"at": 0, "card": "A page", "say": "For you it is a page. For the computer it is only dots."}, {"at": 1, "card": "Text + page no. 3", "say": "So first it reads the text."}, {"at": 2, "card": "Text", "say": "\"Page 3\" and the same title on every page: out with it."}, {"at": 3, "card": "Text", "say": "Is anything missing? Are the tables still tables?"}, {"at": 5, "card": "A broken table", "say": "This table is broken. A person repairs it."}, {"at": 4, "card": "Clean text", "say": "Now the text is ready to be cut."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <div class="lesson-stack"><div class="lesson-pill">At a glance</div><ul class="lesson-bullets"><li>Parsing turns files, pages, records, and media into structured text and metadata.</li><li>Cleaning removes repeated, irrelevant, corrupted, or unsafe content before chunking.</li><li>Bad parsing creates retrieval failures that look like model failures later.</li></ul></div>
 <div class="lesson-note"><strong>Why this matters:</strong> if a PDF parser reads a table column in the wrong order, the model may confidently answer with the wrong price, policy limit, date, or approval owner. The model did not invent the error. The ingestion pipeline handed it broken evidence.</div>
 <p>Parsing and cleaning sit between source selection and chunking. Chapter 5 taught us which sources deserve to enter the corpus. Chapter 6 asks: once a source is approved, how do we extract it safely?</p>
@@ -81,6 +84,9 @@
 <section id="formats" class="subtopic">
 <span class="subtopic-label">Sub-topic 4 of 11</span>
 <h2>Format-Specific Parsing Risks</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Which is harder to read for a computer?", "options": ["A plain text file", "A photo of a page"], "right": 1, "yes": "Yes. It has to recognise each letter first.", "no": "A text file already has letters. What does a photo have?"}</script></div>
+<!-- /moving pictures -->
 <p>Each format breaks in its own way. A strong ingestion pipeline uses format-aware parsers and format-aware quality checks.</p>
 <div class="mistake-catalog">
 <article class="mistake-card"><span class="mistake-id">PDF</span><h3>PDF parsing</h3><div><strong>What exactly it is:</strong> extracting text, tables, page structure, and images from layout-heavy files.</div><div><strong>Risk:</strong> reading order, columns, footnotes, scanned pages, and tables can become scrambled.</div><div><strong>Production control:</strong> capture page number, section title, OCR confidence, table boundaries, and extraction warnings.</div></article>
@@ -95,6 +101,9 @@
 <section id="cleaning" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 11</span>
 <h2>Cleaning Strategy: Remove Noise Without Removing Meaning</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "At the bottom it says in small letters: \"Not for contractors.\" Do you take it out?", "options": ["Yes, it is only small text", "No, it changes the rule"], "right": 1, "yes": "Yes. Remove noise, never meaning.", "no": "Read it once more. Who may not use this page?"}</script></div>
+<!-- /moving pictures -->
 <p>Cleaning should be conservative. The goal is not to make text pretty. The goal is to make evidence reliable.</p>
 <div class="production-depth-grid">
 <div class="depth-panel"><span>Boilerplate</span><h3>Remove repeated layout text</h3><p>Headers, footers, menus, page numbers, copyright blocks, cookie banners, and navigation can dominate retrieval if repeated across many chunks.</p></div>
@@ -183,6 +192,18 @@
 </section>
 
 <p>Next, test parsing and cleaning judgment in the quiz, then build a parser quality gate in exercises and the project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2408.09869">Docling Technical Report</a> <span>IBM Research, 2024</span><br>How a modern tool turns a PDF into clean text.</li>
+    <li><a href="https://docs.unstructured.io/">Unstructured documentation</a> <span>Unstructured</span><br>The guide of a tool that reads many formats.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-05-source-documents/project/index.html">&larr; Chapter 5 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

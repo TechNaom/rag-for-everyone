@@ -1,0 +1,122 @@
+{
+ "page": "chapters/chapter-12-what-embeddings-are/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "On a map, a hospital and a pharmacy are close. On the map of words, what is close to \"car\"?",
+     "options": [
+      "\"Carpet\"",
+      "\"Lorry\""
+     ],
+     "right": 1,
+     "yes": "Yes. Close in meaning, not in letters.",
+     "no": "The letters are alike! But do they mean something similar?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Words become places on a map",
+     "stops": [
+      {
+       "art": "page",
+       "name": "\"Free days\"",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Makes numbers",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "The map",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "The nearest",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "\"Holidays?\"",
+       "col": 1,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4,
+       2
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Free days",
+       "say": "Here is a piece of text: \"Free days\"."
+      },
+      {
+       "at": 1,
+       "card": "0.8 and 0.2",
+       "say": "A model turns it into numbers."
+      },
+      {
+       "at": 2,
+       "card": "0.8 and 0.2",
+       "say": "The numbers are a place on the map."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "Now Ravi asks about \"holidays\". Another word! But it lands almost at the same place.",
+       "lit": [
+        4,
+        2
+       ]
+      },
+      {
+       "at": 3,
+       "card": "Free days",
+       "say": "The nearest one is found, without one equal word."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "dense-sparse": [
+   {
+    "pick": {
+     "q": "You look for the error code ERR-429. What finds it best?",
+     "options": [
+      "A search for the exact word",
+      "A search for the meaning"
+     ],
+     "right": 0,
+     "yes": "Yes. A code has no meaning, only letters.",
+     "no": "What does ERR-429 mean? Nothing without a list!"
+    }
+   }
+  ]
+ }
+}

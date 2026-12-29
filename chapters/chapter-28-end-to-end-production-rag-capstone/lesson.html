@@ -63,6 +63,9 @@
   <section class="subtopic" id="analogy">
     <span class="subtopic-label">Sub-topic 2 of 12</span>
     <h2>Real-Life Analogy: The Chef's Practical Exam</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "How does a cook show that they can cook?", "options": ["With a list of recipes", "With a real dinner for real guests"], "right": 1, "yes": "Yes. That is your last project.", "no": "The list is nice. But who has eaten?"}</script></div>
+<!-- /moving pictures -->
     <p>A written culinary test asks a cook to name sauces and knife cuts. The final practical exam asks something harder: run a live service. A guest with real dietary limits sits down, the clock is running, ingredients are what they are, and an examiner watches every decision. The cook is not judged on how many dishes they can recite, but on whether they can plate a real meal, on time, safely, and explain each choice when asked. That is the difference between a demo and a capstone.</p>
     <p>Your production RAG capstone is that practical exam. The user is real, the corpus is your pantry, the evaluation gate is the examiner tasting the plate, and the failure modes are the moments a burner flares or an order comes back. You are not proving that you know every retrieval technique. You are proving that you can pick the right ones for one real workflow, run it end to end under constraints, and stand behind the result when someone probes it.</p>
   </section>
@@ -170,6 +173,9 @@ Milestone 7 - Portfolio package
   <section class="subtopic" id="architecture">
     <span class="subtopic-label">Sub-topic 6 of 12</span>
     <h2>Architecture</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Your whole system in one picture", "stops": [{"art": "book", "name": "Good papers", "col": 0, "lane": 0}, {"art": "gear", "name": "Cut and label", "col": 1, "lane": 0}, {"art": "box", "name": "The store", "col": 2, "lane": 0}, {"art": "lock", "name": "Who may see it?", "col": 3, "lane": 0}, {"art": "robot", "name": "Answer + page", "col": 3, "lane": 1}, {"art": "chip", "name": "Tests", "col": 2, "lane": 1}, {"art": "heart", "name": "Users tell you", "col": 1, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1]], "steps": [{"at": 0, "card": "Your papers", "say": "Choose papers that somebody really needs."}, {"at": 1, "card": "Pieces + labels", "say": "Cut them and label them."}, {"at": 2, "card": "Pieces + labels", "say": "Into the store."}, {"at": 3, "card": "A question", "say": "A question comes. Who asks?"}, {"at": 4, "card": "The answer", "say": "The AI answers, with the page."}, {"at": 5, "card": "10 tests", "say": "Your ten tests tell you if it is good."}, {"at": 6, "card": "A thumb down", "say": "And the users tell you what is still missing."}, {"at": 1, "card": "Better pieces", "say": "With that you make it better. Again and again."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
     <p>Your architecture diagram should prove that the system is more than prompt glue. Show the path from documents to decisions and make every trust boundary visible.</p>
     <figure class="diagram-figure"><img src="diagrams/capstone-architecture.svg" alt="Capstone architecture: ingestion and indexing feed a runtime of query understanding, retrieval, reranking, grounded prompt, and citations or refusals, wrapped by a control plane for evals, versions, traces, cost, and rollback, and a security layer for access, audit, and human review"><figcaption>Documents flow through ingestion and indexing into a governed runtime, with a control plane and security layer wrapping every answer.</figcaption></figure>
     <ul>
@@ -184,6 +190,9 @@ Milestone 7 - Portfolio package
   <section class="subtopic" id="evals">
     <span class="subtopic-label">Sub-topic 7 of 12</span>
     <h2>Evals</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Ten very good tests, or a hundred quick ones. What do you show?", "options": ["Ten very good ones", "A hundred quick ones"], "right": 0, "yes": "Yes. Common, strange, old and impossible questions.", "no": "A big number! But what do they really test?"}</script></div>
+<!-- /moving pictures -->
     <p>A serious capstone includes a small but meaningful evaluation suite. Ten excellent test cases beat one hundred vague ones. Mix common questions, edge cases, stale-source cases, contradictory evidence, and unsupported requests.</p>
     <div class="mistake-catalog">
       <article class="mistake-card">
@@ -255,6 +264,19 @@ Milestone 7 - Portfolio package
     <h2>Project</h2>
     <p>The project builds a capstone planner that turns a track into a production backlog. Use it as a scaffold, then replace the sample corpus and goals with your own project decisions.</p>
     <p>Before coding the full app, produce the planner output, review the gates, and remove any scope item that does not help the first end-to-end demo. The best capstone feels complete at a small scale and honest about what comes next.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a> <span>Martin Zinkevich, Google</span><br>Start simple, and measure early.</li>
+    <li><a href="https://arxiv.org/abs/2309.15217">Ragas: Automated Evaluation of Retrieval Augmented Generation</a> <span>Es and others, 2023</span><br>What to measure at the end.</li>
+    <li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">About README files</a> <span>GitHub documentation</span><br>How to present your project.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
     <div class="chapter-nav">
       <a href="../chapter-27-deployment-patterns/project/index.html">&larr; Chapter 27 Project</a>
       <a href="quiz.html">Take the Quiz &rarr;</a>

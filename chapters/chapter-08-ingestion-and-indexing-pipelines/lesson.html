@@ -38,6 +38,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: A Factory Assembly Line</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "In a factory one part is broken. When should it be found?", "options": ["At the station, before it goes on", "By the customer"], "right": 0, "yes": "Yes. Each step checks its own work.", "no": "That is the most expensive place to find it."}</script></div>
+<!-- /moving pictures -->
 <p>A factory does not build a product by throwing parts into a room and hoping a finished item appears. It has stations: intake, inspection, assembly, quality control, packaging, release, and support.</p>
 <p>A RAG ingestion pipeline is the same. Sources move through stations. Each station has a contract. If a station fails, the item is repaired, quarantined, rejected, or retried. That is how knowledge becomes reliable enough for users.</p>
 <div class="quick-recap"><span class="label">Quick recap</span><ul><li>Ingestion is the manufacturing line for knowledge.</li><li>Indexing creates the searchable release artifact.</li><li>Quality gates protect the online assistant.</li></ul></div>
@@ -46,6 +49,9 @@
 <section id="pipeline" class="subtopic">
 <span class="subtopic-label">Sub-topic 3 of 11</span>
 <h2>Technical Explanation: Pipeline Stages</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "How a new paper gets in", "stops": [{"art": "mail", "name": "A changed paper", "col": 0, "lane": 0}, {"art": "gear", "name": "Read and cut", "col": 1, "lane": 0}, {"art": "star", "name": "Label it", "col": 2, "lane": 0}, {"art": "question", "name": "All checks good?", "col": 3, "lane": 0}, {"art": "yes", "name": "New store goes live", "col": 4, "lane": 0}, {"art": "clock", "name": "The old one stays", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5]], "steps": [{"at": 0, "card": "Holiday rules, new", "say": "One paper has changed."}, {"at": 1, "card": "6 pieces", "say": "It is read again and cut into pieces."}, {"at": 2, "card": "6 pieces + labels", "say": "Every piece gets its label."}, {"at": 3, "card": "6 pieces + labels", "say": "Now the checks. Is everything there?"}, {"at": null, "card": "", "say": "If something is wrong, the old store stays. The users see no difference.", "lit": [3, 5]}, {"at": 4, "card": "New store", "say": "All good: the new store goes live."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <div class="diagram-card"><h3>Text diagram: production ingestion flow</h3><pre><code>source registry
   -> change detection
   -> approval and access checks
@@ -64,6 +70,9 @@
 <section id="batch" class="subtopic">
 <span class="subtopic-label">Sub-topic 4 of 11</span>
 <h2>Batch Ingestion vs Incremental Updates</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One of 10,000 papers changed. What do you do?", "options": ["Only that one again", "All 10,000 again"], "right": 0, "yes": "Yes. Quick and cheap. Remember to take out its old pieces.", "no": "You can. But how long will it take, for one page?"}</script></div>
+<!-- /moving pictures -->
 <p>Not all ingestion runs are the same. A first build, nightly sync, urgent policy fix, and full re-index have different risk profiles.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Batch ingestion</span><h3>Build or rebuild a whole corpus</h3><p>Useful for first launch, major schema changes, embedding model changes, or full quality resets. It is slower but easier to validate as a full release.</p></div><div class="depth-panel"><span>Incremental ingestion</span><h3>Update only changed sources</h3><p>Useful for daily updates, small source changes, and lower-cost freshness. It needs careful delete/update logic so stale chunks do not survive.</p></div><div class="depth-panel"><span>Hotfix ingestion</span><h3>Patch urgent knowledge quickly</h3><p>Useful when a policy or runbook must be fixed immediately. It needs strict approval and post-release validation.</p></div><div class="depth-panel"><span>Re-indexing</span><h3>Regenerate retrieval artifacts</h3><p>Needed when chunking, metadata schema, embedding model, parser, or vector-store settings change.</p></div></div>
 <div class="case-study-card"><span class="decision-label">Production case study</span><h3>New refund policy published at midnight</h3><p>The support assistant must stop using yesterday's policy and start using the new approved policy.</p><ul><li><strong>Change detection:</strong> identify the new source version and retired old version.</li><li><strong>Incremental update:</strong> parse, clean, metadata-validate, chunk, embed only affected documents.</li><li><strong>Freshness gate:</strong> golden refund questions must retrieve the new version.</li><li><strong>Rollback:</strong> if the index fails validation, keep serving the previous known-good index and escalate.</li></ul></div>
@@ -152,6 +161,18 @@
 </section>
 
 <p>Next, test pipeline judgment in the quiz, then build an ingestion run auditor in the exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://docs.trychroma.com/docs/overview/introduction">Chroma documentation</a> <span>Chroma</span><br>Add, change and delete pieces.</li>
+    <li><a href="https://arxiv.org/abs/2408.09869">Docling Technical Report</a> <span>IBM Research, 2024</span><br>The first station of the line.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-07-metadata-design/project/index.html">&larr; Chapter 7 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

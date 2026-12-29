@@ -74,6 +74,9 @@
     <section id="problem" class="subtopic">
       <span class="subtopic-label">Sub-topic 1 of 5</span>
       <h2>The Problem RAG Solves</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Ask an AI about your own papers", "stops": [{"art": "person", "name": "Meena", "col": 0, "lane": 0}, {"art": "robot", "name": "The AI", "col": 1, "lane": 0}, {"art": "book", "name": "Office papers", "col": 2, "lane": 0}, {"art": "page", "name": "The right page", "col": 3, "lane": 0}, {"art": "cup", "name": "The answer", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "How many free days?", "say": "Meena asks: \"How many free days do I have?\""}, {"at": 1, "card": "How many free days?", "say": "The AI never saw her office papers. It could only guess."}, {"at": 2, "card": "How many free days?", "say": "So first it goes to the papers."}, {"at": 3, "card": "24 days a year", "say": "It finds the right page."}, {"at": 4, "card": "24 days, see page 3", "say": "Now it answers from the page, and it says where it stands. That is RAG."}]}</script></figure>
+<!-- /moving pictures -->
       <div class="lesson-stack">
         <div class="lesson-pill">At a glance</div>
         <ul class="lesson-bullets">
@@ -144,6 +147,9 @@
     <section id="memory-vs-context" class="subtopic">
       <span class="subtopic-label">Sub-topic 2 of 5</span>
       <h2>Model Memory vs. Trusted Context</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "An exam with your books closed, or with your books open. What is RAG?", "options": ["Books closed", "Books open"], "right": 1, "yes": "Yes. The AI may look before it answers.", "no": "Then it has only its memory. What does RAG add?"}</script></div>
+<!-- /moving pictures -->
       <p>
         Model memory is what the model learned during training. Trusted context
         is what your system provides at answer time. RAG is the discipline of
@@ -185,6 +191,9 @@
     <section id="northkeep" class="subtopic">
       <span class="subtopic-label">Sub-topic 3 of 5</span>
       <h2>The Northkeep Policy Assistant</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The answer is not in the papers. What should the AI say?", "options": ["\"I cannot find it.\"", "Its best guess"], "right": 0, "yes": "Yes. An honest \"no\" is better than a nice mistake.", "no": "And if Meena plans her holidays with that guess?"}</script></div>
+<!-- /moving pictures -->
       <p>
         This repository already has a working RAG engine in
         <code>01-policy-rag-poc</code>. It uses synthetic banking HR and
@@ -296,6 +305,17 @@ evaluate(question, expected_source="10_whistleblower_policy.md")</code></pre>
     Ready to check what stuck? Head to the interactive quiz next. The flow after
     that is exercises, practice bank, interview questions, and then the project.
   </p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> <span>Lewis and others, 2020</span><br>The paper that gave RAG its name.</li>
+    <li><a href="https://arxiv.org/abs/2311.05232">A Survey on Hallucination in Large Language Models</a> <span>Huang and others, 2023</span><br>Why models invent things, and what helps.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
   <div class="chapter-nav">
     <a href="../../index.html">&larr; All Chapters</a>

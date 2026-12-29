@@ -1,0 +1,137 @@
+{
+ "page": "chapters/chapter-09-fixed-and-recursive-chunking/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "How do you cut a pizza?",
+     "options": [
+      "In one piece",
+      "In tiny crumbs",
+      "In slices that you can hold"
+     ],
+     "right": 2,
+     "yes": "Yes. Text too: not too big, not too small.",
+     "no": "Try to eat it. Is that easy?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Cutting a long text",
+     "stops": [
+      {
+       "art": "page",
+       "name": "A long text",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Cut",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "box",
+       "name": "Pieces",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Does it make sense?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Into the store",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "40 pages",
+       "say": "Forty pages are too much for one answer."
+      },
+      {
+       "at": 1,
+       "card": "Cut every 200 words",
+       "say": "So we cut. First try: a cut after every 200 words."
+      },
+      {
+       "at": 2,
+       "card": "...free days, but only",
+       "say": "Oh. The cut went through the middle of a sentence."
+      },
+      {
+       "at": 3,
+       "card": "...free days, but only",
+       "say": "\"But only\" what? This piece makes no sense."
+      },
+      {
+       "at": 1,
+       "card": "Cut at the paragraphs",
+       "say": "Second try: cut where a paragraph ends."
+      },
+      {
+       "at": 2,
+       "card": "A whole rule",
+       "say": "Now each piece is a whole thought."
+      },
+      {
+       "at": 3,
+       "card": "A whole rule",
+       "say": "Does it make sense alone? Yes."
+      },
+      {
+       "at": 4,
+       "card": "A whole rule",
+       "say": "Then into the store."
+      }
+     ]
+    }
+   }
+  ],
+  "overlap": [
+   {
+    "pick": {
+     "q": "Each piece begins with the last sentence of the piece before. Why?",
+     "options": [
+      "So that no thought is cut in two",
+      "To make the text longer"
+     ],
+     "right": 0,
+     "yes": "Yes. But only a little, or you store everything twice.",
+     "no": "Longer costs more. There must be a better reason. What happens at a cut?"
+    }
+   }
+  ]
+ }
+}

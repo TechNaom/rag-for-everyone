@@ -37,6 +37,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 13</span>
 <h2>Real-Life Analogy: A Doctor Diagnosing Symptoms</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "\"I am tired\", says the patient. What does a good doctor do?", "options": ["Asks questions first", "Gives a pill at once"], "right": 0, "yes": "Yes. A bad answer from an AI is only the symptom too.", "no": "Which pill? The reason is still unknown."}</script></div>
+<!-- /moving pictures -->
 <p>If a patient says "I am tired," a good doctor does not randomly prescribe medicine. They ask about sleep, food, stress, blood work, and history. The symptom is not enough. You need evidence.</p>
 <p>RAG debugging is similar. "Answer is wrong" is only the symptom. The trace is your blood report. Retrieved chunks are your scan. Citations are your proof. Evaluation questions are your follow-up tests.</p>
 <div class="quick-recap"><span class="label">Mental model</span><ul><li>Symptom: what the user sees.</li><li>Trace: what the system did.</li><li>Root cause: why evidence failed.</li><li>Fix: the smallest controlled change that improves the failure set.</li></ul></div>
@@ -80,6 +83,9 @@
 <section id="decision" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 13</span>
 <h2>Decision Framework</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "One answer is bad. You make all the pieces bigger. What can happen?", "options": ["Ten other answers get worse", "Nothing"], "right": 0, "yes": "Yes. First look why, then change.", "no": "All 10,000 pieces are different now. Is that nothing?"}</script></div>
+<!-- /moving pictures -->
 <p>Use this flow before changing chunking settings.</p>
 <div class="case-study-card"><span class="decision-label">Debug decision flow</span><h3>From bad answer to fix candidate</h3><ul><li><strong>1. Is the right source missing?</strong> Check ingestion, filters, metadata, index freshness, and access rules.</li><li><strong>2. Is the right document found but wrong section retrieved?</strong> Check chunk boundaries, headings, query rewriting, and hybrid search.</li><li><strong>3. Is the right chunk found but answer incomplete?</strong> Check neighbor chunks, parent expansion, context ordering, and prompt evidence use.</li><li><strong>4. Are many similar chunks repeated?</strong> Check overlap, deduplication, top-k, and reranking.</li><li><strong>5. Is old content beating new content?</strong> Check version metadata, effective dates, and index release process.</li></ul></div>
 </section>
@@ -87,6 +93,9 @@
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 13</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Find out why, then repair", "stops": [{"art": "no", "name": "A bad answer", "col": 0, "lane": 0}, {"art": "page", "name": "Look at the pieces", "col": 1, "lane": 0}, {"art": "question", "name": "Why?", "col": 2, "lane": 0}, {"art": "gear", "name": "Change one thing", "col": 3, "lane": 0}, {"art": "yes", "name": "Test all again", "col": 3, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]], "steps": [{"at": 0, "card": "\"Everybody gets it\"", "say": "The AI said: \"Everybody gets it.\" That is wrong."}, {"at": 1, "card": "\"Everybody gets it\"", "say": "Which pieces did it have? Look at them."}, {"at": 2, "card": "The rest is missing", "say": "The next piece says: \"Not in the first three months.\" It never came."}, {"at": 3, "card": "Bring the neighbour", "say": "So change one thing: bring the neighbour piece too."}, {"at": 4, "card": "All questions", "say": "Then test all the questions, not only this one."}, {"at": null, "card": "", "say": "Is it better, and nothing else is worse? Then keep it.", "lit": [4]}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/chunking-failure-analysis.svg" alt="Chunking failure analysis loop showing user question, retrieval trace, failure label, fix experiment, eval gate, and release decision"><figcaption>Production debugging is a loop: capture the trace, label the failure, test a controlled fix, run evals, then release or roll back.</figcaption></figure>
 <div class="diagram-card"><h3>Failure analysis loop</h3><pre><code>bad answer
   -> collect trace
@@ -157,6 +166,18 @@
 </section>
 
 <p>Next, test your debugging judgment in the quiz, then build a small failure-review engine in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2309.15217">Ragas: Automated Evaluation of Retrieval Augmented Generation</a> <span>Es and others, 2023</span><br>How to measure where it went wrong.</li>
+    <li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a> <span>Liu and others, 2023</span><br>Sometimes the right piece is there and still not used.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-10-semantic-and-hierarchical-chunking/project/index.html">&larr; Chapter 10 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

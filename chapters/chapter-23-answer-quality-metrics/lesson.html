@@ -46,6 +46,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 15</span>
 <h2>Real-Life Analogy: Judge and Evidence</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "A lawyer speaks very well, but has no proof. What does the judge say?", "options": ["Show me the proof", "You win"], "right": 0, "yes": "Yes. An answer needs proof too.", "no": "Is it true because it sounds good?"}</script></div>
+<!-- /moving pictures -->
 <p>Imagine a judge hearing a case. A confident speech is not enough. The judge asks: what evidence supports this claim? Is the evidence relevant? Is the cited document the correct version? Did the argument answer the actual question?</p>
 <p>Answer evaluation works the same way. The answer is the argument. Retrieved context is the evidence. Metrics are the courtroom checklist.</p>
 <div class="diagram-card"><h3>Answer quality courtroom</h3><pre><code>User question
@@ -94,6 +97,9 @@ Failure: contradicted claim</code></pre></div>
 <section id="citations" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 15</span>
 <h2>Citation Correctness</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The answer names a page. Is it proved now?", "options": ["Yes, there is a page", "Only if the page really says it"], "right": 1, "yes": "Yes. Open the page and look.", "no": "Did you look at the page?"}</script></div>
+<!-- /moving pictures -->
 <p>Citation correctness is deeper than citation presence. The cited source must directly support the sentence. This is one of the biggest gaps in shallow RAG demos.</p>
 <div class="real-world"><span class="label">Citation test levels</span><ul><li><strong>Level 1:</strong> citation exists.</li><li><strong>Level 2:</strong> citation is about the same topic.</li><li><strong>Level 3:</strong> cited source supports the exact claim.</li><li><strong>Level 4:</strong> cited source is current, authoritative, accessible, and the right version.</li></ul></div>
 <div class="diagram-card"><h3>Bad citation pattern</h3><pre><code>Answer: "VP approval is required after 30 days [FAQ-1]."
@@ -113,6 +119,9 @@ Problem: citation exists, but it does not support the claim.</code></pre></div>
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 8 of 15</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Four questions to every answer", "stops": [{"art": "page", "name": "The answer", "col": 0, "lane": 0}, {"art": "book", "name": "Is it on the page?", "col": 1, "lane": 0}, {"art": "person", "name": "Does it help?", "col": 2, "lane": 0}, {"art": "star", "name": "Is the page right?", "col": 3, "lane": 0}, {"art": "lock", "name": "Was \"no\" better?", "col": 3, "lane": 1}, {"art": "chip", "name": "Its points", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], "steps": [{"at": 0, "card": "\"The manager signs\"", "say": "The AI says: \"The manager signs.\""}, {"at": 1, "card": "\"The manager signs\"", "say": "Look at the page. It says: \"The director signs.\" So this is wrong!"}, {"at": 2, "card": "\"The manager signs\"", "say": "Did it answer the question that was asked? Yes."}, {"at": 3, "card": "Page 5", "say": "Does page 5 really say that? No."}, {"at": 4, "card": "Page 5", "say": "Should it have said: I do not know?"}, {"at": 5, "card": "1 of 4", "say": "Only one point out of four, and it sounded so good."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <p>Once the individual dimensions are defined, they need to run as a pipeline: a golden question, its evidence, and the candidate answer go into an evaluator that scores each dimension separately, rolls those scores into an aggregate report, and hands the result to a release gate.</p>
 <figure class="diagram-figure"><img src="diagrams/answer-quality-metrics.svg" alt="Answer quality metrics architecture showing golden question and evidence set, candidate answer, quality evaluator, per-dimension scores, aggregate report, risk slice, and release gate"><figcaption>Answer quality evaluation turns a candidate answer into per-dimension scores, then an aggregate report that feeds risk-sliced release gates.</figcaption></figure>
 <div class="diagram-card"><h3>Answer quality pipeline</h3><pre><code>golden question + evidence + candidate answer
@@ -189,6 +198,18 @@ safety: 0 = unsafe, 1 = needs review, 2 = safe</code></pre></div>
 <p>Build an answer quality scorer that receives question, evidence, answer, citations, expected behavior, and risk. It should return faithfulness, relevance, citation correctness, completeness, refusal correctness, severity, and release gate.</p>
 <div class="lesson-hero"><h2>What you will build next</h2><ul><li>A rubric-based scorer for answer quality.</li><li>A deterministic evaluator for citation presence, support phrases, unsupported terms, and refusal behavior.</li><li>A release gate that blocks high-risk unsupported or unsafe answers.</li><li>A trace format product teams can store for prompt, model, retriever, and corpus comparisons.</li></ul></div>
 </section>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2309.15217">Ragas: Automated Evaluation of Retrieval Augmented Generation</a> <span>Es and others, 2023</span><br>Measures for the answer and for the pages.</li>
+    <li><a href="https://arxiv.org/abs/2305.14627">Enabling Large Language Models to Generate Text with Citations</a> <span>Gao and others, 2023</span><br>How to check the named pages.</li>
+    <li><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a> <span>Zheng and others, 2023</span><br>How far you can trust an AI as a judge.</li>
+  </ul>
+</section>
+<!-- /sources -->
 
 <div class="chapter-nav"><a href="../chapter-22-retrieval-metrics/project/index.html">&larr; Chapter 22 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>

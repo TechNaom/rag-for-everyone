@@ -38,6 +38,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: A Book With Chapters, Sections, and Paragraphs</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Somebody shows you one sentence of a rule. What else do you want to see?", "options": ["The part of the book around it", "The price of the book"], "right": 0, "yes": "Yes. The small piece finds it, the big one explains it.", "no": "That will not help you to understand the rule."}</script></div>
+<!-- /moving pictures -->
 <p>If someone asks a precise question, you may point them to one paragraph. But if they need to understand the rule properly, you may also tell them the chapter and section it belongs to.</p>
 <p>Hierarchical chunking works like that. The paragraph is the child chunk. The section is the parent chunk. The whole document is the grandparent. Retrieval can start precise and then expand context responsibly.</p>
 <div class="quick-recap"><span class="label">Quick recap</span><ul><li>Semantic chunking follows topic changes.</li><li>Hierarchical chunking preserves document relationships.</li><li>Parent-child retrieval balances precision and context.</li></ul></div>
@@ -83,6 +86,9 @@ Paragraphs shift to enterprise exception
 <section id="simple-enough" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 11</span>
 <h2>When Simple Chunking Is Enough</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You have 50 short questions, each with its answer. How do you cut?", "options": ["One question with its answer is one piece", "With the cleverest method"], "right": 0, "yes": "Yes. Simple is enough here.", "no": "It costs more. What would it do better here?"}</script></div>
+<!-- /moving pictures -->
 <p>Advanced chunking is not automatically better. It adds storage, logic, evaluation complexity, and operational burden.</p>
 <div class="production-depth-grid"><div class="depth-panel"><span>Use simple</span><h3>Clean FAQ or short docs</h3><p>If each question-answer pair or short section already retrieves cleanly, fixed or recursive chunking is enough.</p></div><div class="depth-panel"><span>Use semantic</span><h3>Topic shifts inside long sections</h3><p>If size-based chunks mix unrelated concepts, semantic boundaries can improve precision.</p></div><div class="depth-panel"><span>Use hierarchical</span><h3>Small evidence needs larger context</h3><p>If precise chunks retrieve but answers lack surrounding definitions or exceptions, parent-child retrieval helps.</p></div><div class="depth-panel"><span>Use evals</span><h3>Let failures justify complexity</h3><p>Upgrade only when golden queries show lost context, mixed topics, weak citations, or parent-context dependency.</p></div></div>
 </section>
@@ -90,6 +96,9 @@ Paragraphs shift to enterprise exception
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Find small, read big", "stops": [{"art": "person", "name": "A question", "col": 0, "lane": 0}, {"art": "page", "name": "A small piece", "col": 1, "lane": 0}, {"art": "book", "name": "Its whole chapter", "col": 2, "lane": 0}, {"art": "robot", "name": "AI reads both", "col": 3, "lane": 0}, {"art": "cup", "name": "The answer", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4]], "steps": [{"at": 0, "card": "Can I work abroad?", "say": "Somebody asks a short question."}, {"at": 1, "card": "\"Up to 20 days\"", "say": "A small piece fits best: \"Up to 20 days\"."}, {"at": 2, "card": "The whole chapter", "say": "But is that all? The piece knows its chapter, so we take that too."}, {"at": 3, "card": "The whole chapter", "say": "There it is: \"Only if your manager agrees.\""}, {"at": 4, "card": "20 days, ask first", "say": "Without the chapter this would be missing."}]}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/semantic-and-hierarchical-chunking.svg" alt="Semantic and hierarchical chunking architecture showing document, topic chunks, child chunks, parent sections, and retrieval expansion"><figcaption>Semantic chunking improves topic boundaries. Hierarchical chunking preserves relationships so retrieval can expand from child evidence to parent context.</figcaption></figure>
 <div class="diagram-card"><h3>Parent-child retrieval flow</h3><pre><code>user question
   -> retrieve child chunks
@@ -132,6 +141,18 @@ Paragraphs shift to enterprise exception
 </section>
 
 <p>Next, test advanced chunking judgment in the quiz, then build a hierarchy planner in exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2401.18059">RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</a> <span>Sarthi and others, 2024</span><br>A tree of small and big pieces.</li>
+    <li><a href="https://www.anthropic.com/news/contextual-retrieval">Introducing Contextual Retrieval</a> <span>Anthropic, 2024</span><br>Another way to keep the context.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-09-fixed-and-recursive-chunking/project/index.html">&larr; Chapter 9 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 

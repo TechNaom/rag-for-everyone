@@ -1,0 +1,117 @@
+{
+ "page": "chapters/chapter-18-reranking-and-retrieval-optimization/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "200 people apply for one job. How do you find the best?",
+     "options": [
+      "Talk to all 200 for an hour",
+      "A quick look, then talk to 10"
+     ],
+     "right": 1,
+     "yes": "Yes. First quick and wide, then slow and careful.",
+     "no": "That is 200 hours!"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "First wide, then careful",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "book",
+       "name": "Quick search",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "50 pages",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "robot",
+       "name": "Read carefully",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "star",
+       "name": "The best 5",
+       "col": 4,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "Refund after 30 days?",
+       "say": "Somebody asks about a refund."
+      },
+      {
+       "at": 1,
+       "card": "Refund after 30 days?",
+       "say": "The quick search looks at everything, but only for a moment."
+      },
+      {
+       "at": 2,
+       "card": "50 pages",
+       "say": "50 pages could fit. The right one is number 14."
+      },
+      {
+       "at": 3,
+       "card": "50 pages",
+       "say": "Now a second model reads each one together with the question."
+      },
+      {
+       "at": 4,
+       "card": "The right one: no. 1",
+       "say": "Number 14 moves up to number 1."
+      }
+     ]
+    }
+   }
+  ],
+  "when": [
+   {
+    "pick": {
+     "q": "The right page is not among the 50. Does careful reading help?",
+     "options": [
+      "Yes, it finds it",
+      "No, it was never there"
+     ],
+     "right": 1,
+     "yes": "Yes. Then the first search has to get better.",
+     "no": "It can only sort what lies on the table."
+    }
+   }
+  ]
+ }
+}

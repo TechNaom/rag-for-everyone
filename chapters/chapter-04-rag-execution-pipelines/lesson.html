@@ -45,6 +45,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: A Professional Kitchen</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "When does a good kitchen cut the vegetables?", "options": ["Before the guests come", "When the guest is waiting"], "right": 0, "yes": "Yes. RAG prepares its papers early too.", "no": "How long does the guest wait then?"}</script></div>
+<!-- /moving pictures -->
 <p>A restaurant does not start cooking only when the customer orders. Ingredients are selected, washed, chopped, labeled, stored, and checked before service begins. Then, during service, the chef reads the order, chooses the station, cooks, plates, checks quality, and sends the dish out.</p>
 <p>RAG works the same way. The offline pipeline prepares the knowledge ingredients. The online pipeline handles the live user order. If the ingredients are stale or mislabeled, the chef cannot fix everything at the plating step.</p>
 <div class="diagram-card"><h3>Kitchen-to-RAG map</h3><pre><code>Prep kitchen     -> Offline indexing pipeline
@@ -95,6 +98,9 @@ Service log      -> Trace, metrics, feedback loop</code></pre></div>
 <section id="fallbacks" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 11</span>
 <h2>Fallbacks and Release Gates</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "The search finds nothing good. What is the best plan?", "options": ["Say so, and name a person to ask", "Take the least bad page"], "right": 0, "yes": "Yes. And plan it before it happens.", "no": "The least bad page can still be quite wrong."}</script></div>
+<!-- /moving pictures -->
 <p>Production pipelines need planned behavior for weak evidence, missing sources, bad permissions, slow retrieval, model timeout, and low confidence. A fallback is not an apology after failure. It is part of the design.</p>
 <div class="decision-board"><div class="decision-north-star"><span class="decision-label">Pipeline gate</span><strong>Do not let weak evidence become a confident answer.</strong><p>The system should choose answer, ask clarification, retry retrieval, refuse, escalate, or open a human-review path.</p></div><div class="decision-upgrades"><div><span>Weak retrieval?</span><strong>Retry or clarify</strong><p>Rewrite the query, broaden search, ask for missing details, or escalate if the risk is high.</p></div><div><span>Access denied?</span><strong>Refuse safely</strong><p>Do not retrieve or summarize unauthorized documents. Explain the access issue without leaking content.</p></div></div></div>
 <div class="field-depth"><div><h4>Release gate</h4><p>Block launch if retrieval recall, citation support, refusal accuracy, or route accuracy falls below threshold.</p></div><div><h4>Runtime gate</h4><p>Block final answers when retrieved evidence is missing, stale, unauthorized, contradictory, or below confidence threshold.</p></div><div><h4>Human gate</h4><p>Escalate high-risk decisions such as security, legal, healthcare, finance, or customer-impacting actions.</p></div></div>
@@ -103,6 +109,9 @@ Service log      -> Trace, metrics, feedback loop</code></pre></div>
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Before and after the question", "stops": [{"art": "book", "name": "Papers", "col": 0, "lane": 0}, {"art": "gear", "name": "Cut in pieces", "col": 1, "lane": 0}, {"art": "box", "name": "The store", "col": 2, "lane": 0}, {"art": "page", "name": "Best pieces", "col": 3, "lane": 0}, {"art": "cup", "name": "Answer", "col": 4, "lane": 0}, {"art": "person", "name": "A question", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [5, 2]], "steps": [{"at": null, "card": "", "say": "There are two roads. The first one is done early, before anybody asks.", "lit": [0, 1, 2]}, {"at": 0, "card": "All papers", "say": "At night: take all the papers."}, {"at": 1, "card": "Small pieces", "say": "Cut them into small pieces."}, {"at": 2, "card": "Small pieces", "say": "And put them in order into the store."}, {"at": null, "card": "", "say": "In the morning a question comes. Now the second road begins.", "lit": [5, 2]}, {"at": 3, "card": "3 pieces", "say": "The store gives the best pieces."}, {"at": 4, "card": "The answer", "say": "And the answer is there in seconds."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/execution-pipeline.svg" alt="RAG execution pipeline diagram with offline indexing and online query execution flows"><figcaption>Production RAG has two connected pipelines: knowledge preparation and live query execution.</figcaption></figure>
 <div class="diagram-card"><h3>Text diagram</h3><pre><code>Offline:
   documents -> parser -> cleaner -> chunker -> metadata -> index -> validation -> published version
@@ -136,6 +145,18 @@ Feedback:
 
 <section id="summary" class="subtopic"><span class="subtopic-label">Sub-topic 11 of 11</span><div class="points-to-remember"><h2>Points To Remember</h2><ul><li>Production RAG has offline and online execution pipelines.</li><li>Each stage needs inputs, outputs, owners, metrics, and failure handling.</li><li>Metadata and permissions must survive the whole pipeline.</li><li>Weak evidence should trigger retry, clarification, refusal, or escalation.</li><li>Traces turn mysterious answers into debuggable engineering events.</li></ul></div></section>
 <p>Next, test the pipeline concepts in the quiz, then build a pipeline trace simulator in the exercises and project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/contextual-retrieval">Introducing Contextual Retrieval</a> <span>Anthropic, 2024</span><br>A real pipeline, step by step.</li>
+    <li><a href="https://arxiv.org/abs/2312.10997">Retrieval-Augmented Generation for LLMs: A Survey</a> <span>Gao and others, 2023</span><br>The names of the steps before and after the search.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-03-types-of-rag/project/index.html">&larr; Chapter 3 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 <footer class="site-footer"><div class="page"><span>RAG for Everyone — free, visual, engineering-first GenAI learning.</span></div></footer>

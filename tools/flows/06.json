@@ -1,0 +1,137 @@
+{
+ "page": "chapters/chapter-06-parsing-and-cleaning/lesson.html",
+ "after": {
+  "problem": [
+   {
+    "flow": {
+     "title": "From a messy page to clean text",
+     "stops": [
+      {
+       "art": "photo",
+       "name": "A PDF page",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "gear",
+       "name": "Read the text",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "no",
+       "name": "Take out the noise",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "question",
+       "name": "Good enough?",
+       "col": 3,
+       "lane": 0
+      },
+      {
+       "art": "yes",
+       "name": "Clean text",
+       "col": 4,
+       "lane": 0
+      },
+      {
+       "art": "person",
+       "name": "A person looks",
+       "col": 3,
+       "lane": 1
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "A page",
+       "say": "For you it is a page. For the computer it is only dots."
+      },
+      {
+       "at": 1,
+       "card": "Text + page no. 3",
+       "say": "So first it reads the text."
+      },
+      {
+       "at": 2,
+       "card": "Text",
+       "say": "\"Page 3\" and the same title on every page: out with it."
+      },
+      {
+       "at": 3,
+       "card": "Text",
+       "say": "Is anything missing? Are the tables still tables?"
+      },
+      {
+       "at": 5,
+       "card": "A broken table",
+       "say": "This table is broken. A person repairs it."
+      },
+      {
+       "at": 4,
+       "card": "Clean text",
+       "say": "Now the text is ready to be cut."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "cleaning": [
+   {
+    "pick": {
+     "q": "At the bottom it says in small letters: \"Not for contractors.\" Do you take it out?",
+     "options": [
+      "Yes, it is only small text",
+      "No, it changes the rule"
+     ],
+     "right": 1,
+     "yes": "Yes. Remove noise, never meaning.",
+     "no": "Read it once more. Who may not use this page?"
+    }
+   }
+  ],
+  "formats": [
+   {
+    "pick": {
+     "q": "Which is harder to read for a computer?",
+     "options": [
+      "A plain text file",
+      "A photo of a page"
+     ],
+     "right": 1,
+     "yes": "Yes. It has to recognise each letter first.",
+     "no": "A text file already has letters. What does a photo have?"
+    }
+   }
+  ]
+ }
+}

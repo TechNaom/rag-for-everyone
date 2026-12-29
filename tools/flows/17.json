@@ -1,0 +1,136 @@
+{
+ "page": "chapters/chapter-17-hybrid-search-and-query-routing/lesson.html",
+ "after": {
+  "analogy": [
+   {
+    "pick": {
+     "q": "You look for \"the red shoes, model X-42\". What do you need?",
+     "options": [
+      "Only the number",
+      "Only the meaning",
+      "Both"
+     ],
+     "right": 2,
+     "yes": "Yes. That is hybrid search.",
+     "no": "And the other half of the wish?"
+    }
+   }
+  ],
+  "architecture": [
+   {
+    "flow": {
+     "title": "Two searches, one list",
+     "stops": [
+      {
+       "art": "person",
+       "name": "A question",
+       "col": 0,
+       "lane": 0
+      },
+      {
+       "art": "map",
+       "name": "Search by meaning",
+       "col": 1,
+       "lane": 0
+      },
+      {
+       "art": "page",
+       "name": "Search by words",
+       "col": 1,
+       "lane": 1
+      },
+      {
+       "art": "gear",
+       "name": "One list",
+       "col": 2,
+       "lane": 0
+      },
+      {
+       "art": "cup",
+       "name": "The best on top",
+       "col": 3,
+       "lane": 0
+      }
+     ],
+     "links": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "steps": [
+      {
+       "at": 0,
+       "card": "ERR-429, what to do?",
+       "say": "The question has a code and a meaning."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "So it goes on two roads at the same time.",
+       "lit": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "at": 1,
+       "card": "\"Too many requests\"",
+       "say": "The first search understands the meaning."
+      },
+      {
+       "at": null,
+       "card": "",
+       "say": "The second one finds the exact code ERR-429.",
+       "lit": [
+        2
+       ]
+      },
+      {
+       "at": 3,
+       "card": "Both lists",
+       "say": "Now we put both lists together. Who is high on both?"
+      },
+      {
+       "at": 4,
+       "card": "ERR-429: wait a bit",
+       "say": "That page goes to the top."
+      }
+     ],
+     "tall": true
+    }
+   }
+  ],
+  "routing": [
+   {
+    "pick": {
+     "q": "The question is only \"INV-2041\". Which search do you use?",
+     "options": [
+      "By words",
+      "By meaning"
+     ],
+     "right": 0,
+     "yes": "Yes. It is only a number, there is nothing to understand.",
+     "no": "What does INV-2041 mean? Nothing, it is a name."
+    }
+   }
+  ]
+ }
+}

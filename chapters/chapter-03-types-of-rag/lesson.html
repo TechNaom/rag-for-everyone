@@ -42,6 +42,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: Choosing a Transportation System</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "You want to cross the street. What do you take?", "options": ["A train", "Your feet"], "right": 1, "yes": "Yes. The simplest thing that does the job.", "no": "It is faster on long ways! But for one street?"}</script></div>
+<!-- /moving pictures -->
 <p>If you need to cross the street, you walk. If you need to deliver food across town, you use a bike or car. If you need to move thousands of people every morning, you need a train system. The smartest choice depends on distance, risk, speed, cost, and scale.</p>
 <p>RAG works the same way. A simple FAQ assistant may only need naive RAG. A compliance assistant may need corrective checks. A research assistant may need multi-hop or graph RAG. A support operations assistant may need agentic RAG with tools.</p>
 </section>
@@ -206,12 +209,18 @@ Multimodal     Format-based   Harder          High              Images/tables/sl
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 6 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Which RAG do you need?", "stops": [{"art": "question", "name": "Your problem", "col": 0, "lane": 0}, {"art": "page", "name": "Simple questions?", "col": 1, "lane": 0}, {"art": "yes", "name": "Simple RAG", "col": 2, "lane": 0}, {"art": "gear", "name": "Answers too weak?", "col": 1, "lane": 1}, {"art": "trophy", "name": "Better search", "col": 2, "lane": 1}], "links": [[0, 1], [1, 2], [1, 3], [3, 4]], "steps": [{"at": 0, "card": "Office questions", "say": "You have a problem to solve."}, {"at": 1, "card": "Office questions", "say": "Are the questions simple, and the papers clear?"}, {"at": null, "card": "", "say": "Then simple RAG is enough. Test it first!", "lit": [1, 2]}, {"at": 3, "card": "Often the wrong page", "say": "The test says: too often the wrong page."}, {"at": 4, "card": "Search better", "say": "Then add one thing: a better search. And test again."}], "tall": true}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/types-of-rag.svg" alt="Types of RAG architecture selection diagram"><figcaption>Choose the architecture by problem shape, not by hype. Each extra capability should pay rent.</figcaption></figure>
 </section>
 
 <section id="decision" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Decision Framework</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Simple RAG gives 95 good answers of 100. A friend says: \"Take the newest kind!\" What do you do?", "options": ["Look at the 5 bad ones first", "Change everything"], "right": 0, "yes": "Yes. They tell you what you really need.", "no": "And if the new one has 90 good ones?"}</script></div>
+<!-- /moving pictures -->
 <p>Use this like an architecture review board. Do not choose a RAG pattern because it sounds modern. Choose it because the product risk, corpus shape, and workflow demand it.</p>
 <div class="decision-board">
 <div class="decision-north-star"><span class="decision-label">North star</span><strong>Smallest architecture that can answer safely, consistently, and observably.</strong><p>If a simpler path passes evals and handles the risk, keep it simple. If it fails, upgrade with a reason.</p></div>
@@ -280,6 +289,19 @@ Multimodal     Format-based   Harder          High              Images/tables/sl
 
 <section id="summary" class="subtopic"><span class="subtopic-label">Sub-topic 11 of 11</span><div class="points-to-remember"><h2>Points To Remember</h2><ul><li>RAG is a family of architecture patterns.</li><li>Naive RAG is valid when the problem is simple and low risk.</li><li>Advanced RAG improves retrieval, context, grounding, and evaluation.</li><li>Corrective and adaptive RAG are useful when risk or query complexity varies.</li><li>Agentic, graph, and multimodal RAG should be justified by product needs.</li></ul></div></section>
 <p>Next, test architecture selection in the quiz, then practice choosing RAG patterns for production scenarios.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2312.10997">Retrieval-Augmented Generation for LLMs: A Survey</a> <span>Gao and others, 2023</span><br>From simple to advanced RAG.</li>
+    <li><a href="https://arxiv.org/abs/2310.11511">Self-RAG: Learning to Retrieve, Generate, and Critique</a> <span>Asai and others, 2023</span><br>A model that decides when to search.</li>
+    <li><a href="https://arxiv.org/abs/2401.15884">Corrective Retrieval Augmented Generation</a> <span>Yan and others, 2024</span><br>What to do when the search was bad.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-02-rag-query-lifecycle/project/index.html">&larr; Chapter 2 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 <footer class="site-footer"><div class="page"><span>RAG for Everyone — free, visual, engineering-first GenAI learning.</span></div></footer>

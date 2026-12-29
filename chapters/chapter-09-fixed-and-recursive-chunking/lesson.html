@@ -38,6 +38,9 @@
 <section id="analogy" class="subtopic">
 <span class="subtopic-label">Sub-topic 2 of 11</span>
 <h2>Real-Life Analogy: Pizza Slices</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "How do you cut a pizza?", "options": ["In one piece", "In tiny crumbs", "In slices that you can hold"], "right": 2, "yes": "Yes. Text too: not too big, not too small.", "no": "Try to eat it. Is that easy?"}</script></div>
+<!-- /moving pictures -->
 <p>If you slice a pizza into pieces that are too tiny, every bite is incomplete. If you slice it into one giant piece, nobody can handle it properly. The best slice is easy to pick up and still contains the toppings that belong together.</p>
 <p>Chunks work the same way. A chunk should be manageable for retrieval, but it should not separate a rule from its exception, a heading from its paragraph, or a troubleshooting step from its warning.</p>
 <div class="quick-recap"><span class="label">Quick recap</span><ul><li>Chunking is slicing knowledge for retrieval.</li><li>Boundaries matter as much as size.</li><li>Overlap helps, but it is not free.</li></ul></div>
@@ -72,6 +75,9 @@ overlap = 100 characters</code></pre></div>
 <section id="overlap" class="subtopic">
 <span class="subtopic-label">Sub-topic 5 of 11</span>
 <h2>Overlap and Separators</h2>
+<!-- moving pictures -->
+<div class="pick"><script type="application/json">{"q": "Each piece begins with the last sentence of the piece before. Why?", "options": ["So that no thought is cut in two", "To make the text longer"], "right": 0, "yes": "Yes. But only a little, or you store everything twice.", "no": "Longer costs more. There must be a better reason. What happens at a cut?"}</script></div>
+<!-- /moving pictures -->
 <p>Overlap repeats a small part of the previous chunk in the next chunk. It helps preserve context at boundaries, but too much overlap creates duplicate retrieval and higher cost.</p>
 <div class="case-study-card"><span class="decision-label">Production case study</span><h3>Policy exception at the boundary</h3><p>A refund policy says annual plans are refundable within 14 days. The next paragraph says enterprise contracts require account-manager approval. If the split separates the rule and exception, the assistant may answer too broadly.</p><ul><li><strong>No overlap:</strong> faster and cheaper, but boundary context may be lost.</li><li><strong>Moderate overlap:</strong> safer for policies, procedures, and explanations.</li><li><strong>High overlap:</strong> can cause duplicate retrieval and distract the model.</li></ul></div>
 <div class="field-depth"><div><h4>Separator choices</h4><p>Headings, paragraphs, bullet lists, sentences, code blocks, table rows, and line breaks.</p></div><div><h4>Overlap choices</h4><p>Usually enough to carry local context, not enough to make chunks near-duplicates.</p></div><div><h4>Metadata choices</h4><p>Every chunk should keep source id, chunk id, heading path, section, page or row, version, access, and index version.</p></div></div>
@@ -86,6 +92,9 @@ overlap = 100 characters</code></pre></div>
 <section id="architecture" class="subtopic">
 <span class="subtopic-label">Sub-topic 7 of 11</span>
 <h2>Architecture View</h2>
+<!-- moving pictures -->
+<figure class="flow"><script type="application/json">{"title": "Cutting a long text", "stops": [{"art": "page", "name": "A long text", "col": 0, "lane": 0}, {"art": "gear", "name": "Cut", "col": 1, "lane": 0}, {"art": "box", "name": "Pieces", "col": 2, "lane": 0}, {"art": "question", "name": "Does it make sense?", "col": 3, "lane": 0}, {"art": "yes", "name": "Into the store", "col": 4, "lane": 0}], "links": [[0, 1], [1, 2], [2, 3], [3, 4], [3, 1]], "steps": [{"at": 0, "card": "40 pages", "say": "Forty pages are too much for one answer."}, {"at": 1, "card": "Cut every 200 words", "say": "So we cut. First try: a cut after every 200 words."}, {"at": 2, "card": "...free days, but only", "say": "Oh. The cut went through the middle of a sentence."}, {"at": 3, "card": "...free days, but only", "say": "\"But only\" what? This piece makes no sense."}, {"at": 1, "card": "Cut at the paragraphs", "say": "Second try: cut where a paragraph ends."}, {"at": 2, "card": "A whole rule", "say": "Now each piece is a whole thought."}, {"at": 3, "card": "A whole rule", "say": "Does it make sense alone? Yes."}, {"at": 4, "card": "A whole rule", "say": "Then into the store."}]}</script></figure>
+<!-- /moving pictures -->
 <figure class="diagram-figure"><img src="diagrams/fixed-and-recursive-chunking.svg" alt="Fixed and recursive chunking architecture showing parsed document, fixed splitter, recursive splitter, chunk quality gates, and index records"><figcaption>Chunking turns parsed documents into retrieval units, then quality gates decide whether those units are ready for embedding and indexing.</figcaption></figure>
 <div class="diagram-card"><h3>Chunking pipeline</h3><pre><code>parsed document
   -> choose chunking strategy
@@ -130,6 +139,18 @@ overlap = 100 characters</code></pre></div>
 </section>
 
 <p>Next, test chunking judgment in the quiz, then build a chunk-quality evaluator in exercises and the project.</p>
+
+<!-- sources -->
+<section class="sources" id="sources">
+  <h2>Where this comes from</h2>
+  <p>Original papers and official guides. Read one when you want to know more.</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/news/contextual-retrieval">Introducing Contextual Retrieval</a> <span>Anthropic, 2024</span><br>Why a piece needs its context.</li>
+    <li><a href="https://arxiv.org/abs/2312.10997">Retrieval-Augmented Generation for LLMs: A Survey</a> <span>Gao and others, 2023</span><br>The ways to cut, compared.</li>
+  </ul>
+</section>
+<!-- /sources -->
+
 <div class="chapter-nav"><a href="../chapter-08-ingestion-and-indexing-pipelines/project/index.html">&larr; Chapter 8 Project</a><a href="quiz.html">Take the Quiz &rarr;</a></div>
 </main>
 
