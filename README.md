@@ -206,3 +206,9 @@ build everything from a blank file:
 ## License
 
 Code is under the [MIT License](LICENSE). Lessons and other course content are under [CC BY 4.0](LICENSE-CONTENT).
+
+## Follow me
+
+- Website: https://manoharpapasani.pages.dev
+- LinkedIn: https://www.linkedin.com/in/manohar-papasani-b89916aa/
+- GitHub: https://github.com/TechNaom
